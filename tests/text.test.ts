@@ -12,16 +12,10 @@ test("the privacy policy names every company an agent can send notes to", () => 
 });
 
 for (const name of ["privacy", "support"]) {
-    test(`${name} has no email address on it, and every section has its own link`, () => {
+    test(`${name} says how to get in touch, and every section has its own link`, () => {
         const page = renderDocs(read(name));
-        assert.doesNotMatch(page.html, /mailto:|@hunch/);
+        assert.ok(page.html.includes('href="mailto:matt@hunch.tech"'));
         assert.ok(page.sections.length > 3);
         assert.equal(new Set(page.sections.map((section) => section.id)).size, page.sections.length);
     });
 }
-
-test("the privacy policy names who runs the contact form, and links to it", () => {
-    assert.match(read("privacy"), /Formspree/);
-    assert.match(read("privacy"), /\(\/support#contact\)/);
-    assert.match(readFileSync(new URL("../site/app/contact-form.tsx", import.meta.url), "utf8"), /https:\/\/formspree\.io\//);
-});

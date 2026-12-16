@@ -1,4 +1,3 @@
-import { ContactForm } from "../contact-form";
 import { TextPage } from "../text-page";
 
 export const metadata = {
@@ -8,5 +7,5 @@ export const metadata = {
 };
 
 export default function SupportPage() {
-    return <TextPage name="support" lead={{ id: "contact", title: "Contact", body: <ContactForm /> }} />;
+    return <TextPage name="support" />;
 }

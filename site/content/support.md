@@ -1,13 +1,14 @@
 # Support
 
-Send a question, a problem or an idea. If something isn't working, the answers below may help first.
+Email matt@hunch.tech with a question, a problem or an idea. If something isn't working, these answers may help first.
 
-## Reporting a problem
+## Contact
 
-Please include:
+Write to [matt@hunch.tech](mailto:matt@hunch.tech). If you're reporting a problem, please include:
 
 - whether you're on iPhone or Mac, and the version of iOS or macOS
 - what you did, and what happened instead
+- a screenshot, if it helps
 
 Please leave out anything private from your notes.
 

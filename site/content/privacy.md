@@ -59,14 +59,12 @@ A map is a page that belongs to one note. It runs offline and can't send anythin
 - **The search index and preferences:** delete the app.
 - **Anything an AI company keeps:** use your account with that company, or contact them.
 
-## This website and the contact form
+## This website and email
 
 This website has no analytics, advertising or tracking cookies. It's hosted by Vercel, which handles ordinary technical information, such as your IP address, to deliver the pages.
 
-The [contact form](/support#contact) is run by [Formspree](https://formspree.io/legal/privacy-policy), a company in the United States. It receives your name if you give it, your email address, your message and technical information such as your IP address. It emails your message to us and keeps a copy. Our email is provided by Google.
-
-We use what you send only to help you. Ask, and we'll delete your messages, including Formspree's copy.
+If you email us, we receive your address and whatever you write, and use them only to help you. Our email is provided by Google. Ask, and we'll delete your messages.
 
 ## Changes and questions
 
-If this policy changes, the new version will be on this page with a new date. For questions or requests about your privacy, use the [contact form](/support#contact).
+If this policy changes, the new version will be on this page with a new date. For questions or requests about your privacy, email [matt@hunch.tech](mailto:matt@hunch.tech).
