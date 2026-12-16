@@ -31,7 +31,7 @@ export default function Home() {
             <section className="hero" aria-labelledby="hero-title">
                 <div className="heroCopy">
                     <p className="eyebrow">Hunch</p>
-                    <h1 id="hero-title">A language model can’t have your hunch.</h1>
+                    <h1 id="hero-title">A language model doesn’t have your intuition.</h1>
                     <p className="heroIntro">
                         It can write, draw and build. It can’t feel what you feel about the
                         work. Hunch is a notes app for honing that intuition, with files you
