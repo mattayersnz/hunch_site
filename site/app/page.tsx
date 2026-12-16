@@ -1,27 +1,33 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { NoteMapDemo } from "./note-map-demo";
+import { Uses } from "./uses";
 
 const appStoreUrl = "https://apps.apple.com/nz/app/hunch/id6737346341";
 
 // Read while the page is built. The demo runs the same two files it offers for download.
 const example = (name: string) => readFileSync(join(process.cwd(), "public", "maps", name), "utf8");
 
-const steps = [
+const files = [
     {
-        number: "01",
-        title: "Write what you notice",
-        body: "A note is plain Markdown. A few words are enough to hold something you can’t explain yet, so you can come back to it.",
+        label: "Markdown .md",
+        title: "For finding the words",
+        body: "A few rough words are enough to hold a feeling you can’t explain yet.",
+        points: [
+            "Write it down before it fades, without having to justify it.",
+            "End a line with ! and it joins every other line you’ve marked, in one Focus view.",
+            "Come back later and notice what still pulls you, and what doesn’t.",
+        ],
     },
     {
-        number: "02",
-        title: "See it another way",
-        body: "A map is an HTML page made for that one note: a board, a timeline, or options you move closer and further away. Ask an agent for one, or write your own.",
-    },
-    {
-        number: "03",
-        title: "Notice how you respond",
-        body: "Move something. Does it feel right there, or does it bother you? What you change on the map is saved in the note, so your sense of it builds over time.",
+        label: "HTML .html",
+        title: "For seeing it and moving it",
+        body: "A map is a page made for that one note, in whatever shape helps you see it.",
+        points: [
+            "Lay options out side by side, instead of one under another.",
+            "Drag, tick or type on the map, and the change is saved in the note.",
+            "Ask for a different shape when this one stops helping.",
+        ],
     },
 ];
 
@@ -33,13 +39,14 @@ export default function Home() {
                     <p className="eyebrow">Hunch</p>
                     <h1 id="hero-title">Creative work depends on what you can feel.</h1>
                     <p className="heroIntro">
-                        Intuition is a sense you have in your body, often before you can
-                        explain it. Hunch is a notes app that helps you form it, with notes
-                        to write in and pages to look at and move around.
+                        Hunch is a notes app that helps you notice what you feel about your
+                        work. Write an idea down, open it as a page you can move around, and
+                        see how you respond.
                     </p>
                     <nav className="heroLinks" aria-label="On this page">
                         <a className="textLink textLinkDown" href="#idea">The idea</a>
                         <a className="textLink textLinkDown" href="#files">Notes and maps</a>
+                        <a className="textLink textLinkDown" href="#uses">When it helps</a>
                         <a className="textLink textLinkDown" href="#app">The Hunch app</a>
                     </nav>
                 </div>
@@ -54,9 +61,10 @@ export default function Home() {
                 </div>
                 <div className="splitBody">
                     <p>
-                        It might be a pull towards one design, or an unease about another that
-                        you can’t put into words. That bodily sense guides creative work from
-                        the first idea to the last decision, and it grows with attention.
+                        Intuition is a sense you have in your body: a pull towards one design,
+                        or an unease about another that you can’t put into words. It’s hard to
+                        notice while the idea is only in your head. Put the idea in front of
+                        you, and you respond to it.
                     </p>
                 </div>
             </section>
@@ -65,26 +73,45 @@ export default function Home() {
                 <div className="splitColumns">
                     <div>
                         <p className="eyebrow">Notes and maps</p>
-                        <h2 id="files-title">A note can’t feel.<br />It can prompt you to.</h2>
+                        <h2 id="files-title">One idea, two files<br />to respond to.</h2>
                     </div>
                     <div className="splitBody">
                         <p>
-                            Nothing on a screen is a felt sense. But put an idea in front of
-                            you, in words or in a shape you can move, and you respond to it. So
-                            a note in Hunch can be two files: Markdown for the words, and an
-                            HTML map for seeing them in whatever shape helps.
+                            A file can’t feel anything, but it can prompt you to. In Hunch a note
+                            is a Markdown file, and it can have a map, which is an HTML page. They
+                            work on the same words, so moving something on the map changes the
+                            note.
                         </p>
                     </div>
                 </div>
-                <ol className="steps">
-                    {steps.map((step) => (
-                        <li key={step.number}>
-                            <span className="stepNumber">{step.number}</span>
-                            <h3>{step.title}</h3>
-                            <p>{step.body}</p>
+                <ul className="files">
+                    {files.map((file) => (
+                        <li key={file.label}>
+                            <span className="fileLabel">{file.label}</span>
+                            <h3>{file.title}</h3>
+                            <p>{file.body}</p>
+                            <ul>
+                                {file.points.map((point) => <li key={point}>{point}</li>)}
+                            </ul>
                         </li>
                     ))}
-                </ol>
+                </ul>
+            </section>
+
+            <section className="split" id="uses" aria-labelledby="uses-title">
+                <div className="splitColumns">
+                    <div>
+                        <p className="eyebrow">When it helps</p>
+                        <h2 id="uses-title">Try it when you’re stuck.</h2>
+                    </div>
+                    <div className="splitBody">
+                        <p>
+                            Start with a few lines in a note. Then ask an agent for a map in the
+                            shape you need, or write the HTML yourself.
+                        </p>
+                    </div>
+                </div>
+                <Uses />
             </section>
 
             <section className="split splitColumns" aria-labelledby="ai-title">

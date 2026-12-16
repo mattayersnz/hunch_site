@@ -454,9 +454,10 @@ button {
     margin-top: 28px;
 }
 
-.steps {
+/* Cards that share one frame, with hairlines between them. */
+.files,
+.uses {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
     gap: 1px;
     overflow: hidden;
     margin: 48px 0 0;
@@ -467,21 +468,218 @@ button {
     list-style: none;
 }
 
-.steps li {
+.files {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.files > li,
+.uses > li {
     padding: 28px;
     background: var(--surface);
 }
 
-.stepNumber {
+.fileLabel {
     display: block;
-    margin-bottom: 32px;
-    color: var(--quiet);
+    color: var(--accent);
     font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-    letter-spacing: .1em;
+    letter-spacing: .08em;
 }
 
-.steps p {
+.files .fileLabel {
+    margin-bottom: 28px;
+}
+
+.files > li > p {
+    margin-bottom: 20px;
+}
+
+.files ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.files ul li {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    color: #d7d6d1;
+}
+
+.files ul li:last-child {
+    padding-bottom: 0;
+}
+
+/* The rows are shared across the cards, so every note and map lines up. */
+.uses {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+}
+
+.uses > li {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    gap: 24px;
+}
+
+.useCopy p {
     margin-bottom: 0;
+}
+
+.useFiles pre {
+    overflow-x: auto;
+    margin: 10px 0 20px;
+    color: #d7d6d1;
+    font: 12px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.figure {
+    height: 208px;
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.figure b {
+    display: block;
+    width: fit-content;
+    padding: 7px 10px;
+    border: 1px solid #3a3a37;
+    border-radius: 8px;
+    background: #262624;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.figurePlace {
+    color: var(--quiet);
+    font: 600 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+/* Three rooms, one inside the next, as in the near and far map. */
+.figureNear,
+.figureNear div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 8px 12px;
+    padding: 9px 10px 8px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgb(255 255 255 / .02);
+}
+
+.figureNear {
+    height: 100%;
+}
+
+.figureNear div {
+    grid-column: 1 / -1;
+    height: 100%;
+    border-radius: 11px;
+}
+
+.figureNear b {
+    justify-self: end;
+}
+
+.figureNear div b {
+    justify-self: center;
+}
+
+.figureNear div div b {
+    border-color: var(--accent);
+    justify-self: start;
+}
+
+.figureBoard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    height: 100%;
+}
+
+.figureBoard > div {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 10px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgb(255 255 255 / .02);
+}
+
+.figureBoard b {
+    width: auto;
+}
+
+.figure .figureDone {
+    color: var(--quiet);
+    text-decoration: line-through;
+}
+
+.figureLog {
+    height: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgb(255 255 255 / .02);
+}
+
+.figureEntry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 5px 5px 5px 10px;
+    border: 1px solid #3a3a37;
+    border-radius: 8px;
+    color: var(--quiet);
+}
+
+.figureEntry i {
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: var(--accent);
+    color: #101208;
+    font-style: normal;
+    font-weight: 600;
+}
+
+.figureLog p {
+    margin: 0;
+    padding: 10px 2px;
+    color: #d7d6d1;
+}
+
+.figureLog p + p {
+    border-top: 1px solid var(--line);
+}
+
+.figureLog p span {
+    display: inline-block;
+    width: 34px;
+    color: var(--quiet);
+}
+
+.useAsk {
+    margin-bottom: 0;
+}
+
+.useAsk span {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--quiet);
+    font-size: 12px;
+}
+
+.useAsk code {
+    color: var(--text);
+    font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 footer {
@@ -510,6 +708,16 @@ footer {
         width: min(720px, 100%);
         margin: 0 auto;
     }
+
+    .uses {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+    }
+
+    .uses > li {
+        grid-row: auto;
+        grid-template-rows: none;
+    }
 }
 
 @media (max-width: 760px) {
@@ -521,12 +729,8 @@ footer {
         padding-top: 20px;
     }
 
-    .steps {
+    .files {
         grid-template-columns: 1fr;
-    }
-
-    .stepNumber {
-        margin-bottom: 24px;
     }
 }
 
@@ -592,7 +796,8 @@ footer {
         flex-wrap: wrap;
     }
 
-    .steps li {
+    .files > li,
+    .uses > li {
         padding: 24px;
     }
 
