@@ -10,6 +10,9 @@
     --accent: #ffbf00;
     --radius: 20px;
     --radius-control: 10px;
+    /* The header's two columns, shared by every section under it. */
+    --columns: minmax(0, 1fr) minmax(480px, .88fr);
+    --column-gap: clamp(48px, 5vw, 76px);
 }
 
 * {
@@ -75,9 +78,9 @@ h3 {
 
 .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(480px, .88fr);
+    grid-template-columns: var(--columns);
     align-items: start;
-    gap: clamp(48px, 5vw, 76px);
+    gap: var(--column-gap);
     padding: clamp(64px, 7vw, 92px) 0 clamp(88px, 9vw, 120px);
 }
 
@@ -417,55 +420,38 @@ button {
     font: .95em ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.why,
-.process,
-.closing {
+.split {
+    padding: clamp(64px, 6vw, 84px) 0;
     border-top: 1px solid var(--line);
 }
 
-.why {
+/* Heading on the left, text on the right, on the header's columns. */
+.splitColumns {
     display: grid;
-    grid-template-columns: minmax(190px, .75fr) minmax(0, 2.25fr);
-    gap: clamp(40px, 6vw, 84px);
-    padding: clamp(96px, 10vw, 132px) 0;
+    grid-template-columns: var(--columns);
+    gap: 0 var(--column-gap);
 }
 
-.why .eyebrow {
-    padding-top: 12px;
-}
-
-.why h2 {
-    max-width: 780px;
-    font-size: clamp(2rem, 3.2vw, 3.35rem);
+.split h2 {
+    margin-bottom: 0;
+    font-size: clamp(2rem, 3.2vw, 2.9rem);
     line-height: 1.12;
-    letter-spacing: -.025em;
+    letter-spacing: -.03em;
 }
 
-.why div > p {
-    max-width: 700px;
+/* The eyebrow's line and margin, so the text starts level with the heading. */
+.splitBody {
+    padding-top: 43px;
+}
+
+.splitBody p {
+    max-width: 620px;
     margin-bottom: 0;
     font-size: 1.15rem;
 }
 
-.process {
-    padding: clamp(96px, 10vw, 132px) 0;
-}
-
-.sectionHeading {
-    display: grid;
-    grid-template-columns: minmax(190px, .75fr) minmax(0, 2.25fr);
-    gap: clamp(40px, 6vw, 84px);
-    margin-bottom: 68px;
-}
-
-.sectionHeading div > p {
-    max-width: 700px;
-    margin-bottom: 0;
-    font-size: 1.15rem;
-}
-
-.sectionHeading .eyebrow {
-    padding-top: 12px;
+.splitBody .appStoreLink {
+    margin-top: 28px;
 }
 
 .steps {
@@ -473,7 +459,7 @@ button {
     grid-template-columns: repeat(3, 1fr);
     gap: 1px;
     overflow: hidden;
-    margin: 0;
+    margin: 48px 0 0;
     padding: 0;
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -482,14 +468,13 @@ button {
 }
 
 .steps li {
-    min-height: 260px;
     padding: 28px;
     background: var(--surface);
 }
 
 .stepNumber {
     display: block;
-    margin-bottom: 52px;
+    margin-bottom: 32px;
     color: var(--quiet);
     font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
     letter-spacing: .1em;
@@ -497,29 +482,6 @@ button {
 
 .steps p {
     margin-bottom: 0;
-}
-
-.closing {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 50px;
-    padding: clamp(96px, 10vw, 132px) 0;
-}
-
-.closing h2 {
-    max-width: 700px;
-}
-
-/* The link or badge beside the copy keeps its own size. */
-.closing > a {
-    flex: none;
-}
-
-.closing div > p:last-child {
-    max-width: 620px;
-    margin-bottom: 0;
-    font-size: 1.1rem;
 }
 
 footer {
@@ -534,6 +496,10 @@ footer {
 }
 
 @media (max-width: 1080px) {
+    :root {
+        --columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
     .hero {
         grid-template-columns: 1fr;
         gap: 72px;
@@ -547,33 +513,20 @@ footer {
 }
 
 @media (max-width: 760px) {
-    .why,
-    .sectionHeading {
+    .splitColumns {
         grid-template-columns: 1fr;
-        gap: 8px;
     }
 
-    .why,
-    .process,
-    .closing {
-        padding: 84px 0;
+    .splitBody {
+        padding-top: 20px;
     }
 
     .steps {
         grid-template-columns: 1fr;
     }
 
-    .steps li {
-        min-height: 0;
-    }
-
     .stepNumber {
-        margin-bottom: 36px;
-    }
-
-    .closing {
-        align-items: flex-start;
-        flex-direction: column;
+        margin-bottom: 24px;
     }
 }
 
@@ -593,12 +546,6 @@ footer {
 
     .heroLinks {
         padding-top: 36px;
-    }
-
-    .why,
-    .process,
-    .closing {
-        padding: 76px 0;
     }
 
     .noteExample > .eyebrow {

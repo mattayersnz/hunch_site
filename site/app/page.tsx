@@ -47,10 +47,12 @@ export default function Home() {
                 <NoteMapDemo exampleNote={example("studio.md")} mapHtml={example("studio.html")} />
             </section>
 
-            <section className="why" id="idea" aria-labelledby="idea-title">
-                <p className="eyebrow">The idea</p>
+            <section className="split splitColumns" id="idea" aria-labelledby="idea-title">
                 <div>
+                    <p className="eyebrow">The idea</p>
                     <h2 id="idea-title">A hunch is felt before it is said.</h2>
+                </div>
+                <div className="splitBody">
                     <p>
                         It is a felt sense, beyond words, and it still guides us: which design
                         is right, which direction to take, what to build next. Making great
@@ -59,11 +61,13 @@ export default function Home() {
                 </div>
             </section>
 
-            <section className="process" id="files" aria-labelledby="files-title">
-                <div className="sectionHeading">
-                    <p className="eyebrow">Notes and maps</p>
+            <section className="split" id="files" aria-labelledby="files-title">
+                <div className="splitColumns">
                     <div>
+                        <p className="eyebrow">Notes and maps</p>
                         <h2 id="files-title">One note, two ways to meet it.</h2>
+                    </div>
+                    <div className="splitBody">
                         <p>
                             Some of what you know is easier to write, and some is easier to see
                             and move. So a note in Hunch can be two files: Markdown for the
@@ -82,10 +86,12 @@ export default function Home() {
                 </ol>
             </section>
 
-            <section className="why" aria-labelledby="ai-title">
-                <p className="eyebrow">Where AI fits</p>
+            <section className="split splitColumns" aria-labelledby="ai-title">
                 <div>
+                    <p className="eyebrow">Where AI fits</p>
                     <h2 id="ai-title">Let an agent make the map. The sensing is yours.</h2>
+                </div>
+                <div className="splitBody">
                     <p>
                         Describe how you want to see a note and an agent builds the page, using
                         Apple Intelligence on your device or Claude Code, Codex or Antigravity
@@ -95,19 +101,21 @@ export default function Home() {
                 </div>
             </section>
 
-            <section className="closing" id="app" aria-labelledby="app-title">
+            <section className="split splitColumns" id="app" aria-labelledby="app-title">
                 <div>
                     <p className="eyebrow">The Hunch app</p>
                     <h2 id="app-title">Plain files, in a folder you choose.</h2>
+                </div>
+                <div className="splitBody">
                     <p>
                         Hunch is a Markdown editor for Mac and iPhone. Notes and maps stay
                         together in your folder, with no account. Maps run offline, and can
                         read or change only their own note, once you allow it.
                     </p>
+                    <a className="appStoreLink" href={appStoreUrl} aria-label="Download Hunch on the App Store">
+                        <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
+                    </a>
                 </div>
-                <a className="appStoreLink" href={appStoreUrl} aria-label="Download Hunch on the App Store">
-                    <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
-                </a>
             </section>
 
             <footer>
