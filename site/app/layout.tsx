@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata = {
     title: "Hunch: form your intuition",
-    description: "A notes app for honing your own intuition, with Markdown notes and HTML maps you can write in, look at and move around.",
+    description: "Creative work depends on what you can feel. Hunch is a notes app that helps you form your intuition, with Markdown notes and HTML maps.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -80,7 +80,7 @@ export function NoteMapDemo({ exampleNote, mapHtml }: { exampleNote: string; map
                     <p>
                         {view === "note"
                             ? "This note has a map. Open it and move things around."
-                            : "Drag one nearer or further away. The note follows."}
+                            : "Drag one nearer or further away. Does it feel right there?"}
                     </p>
                     <div className="demoActions">
                         {changed ? <button type="button" onClick={() => updateNote(exampleNote)}>Reset</button> : null}

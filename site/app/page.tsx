@@ -15,13 +15,13 @@ const steps = [
     },
     {
         number: "02",
-        title: "Give it a map",
+        title: "See it another way",
         body: "A map is an HTML page made for that one note: a board, a timeline, or options you move closer and further away. Ask an agent for one, or write your own.",
     },
     {
         number: "03",
-        title: "Move things, and notice",
-        body: "Moving something can tell you what reading it didn’t. What you change on the map is saved in the note, so your sense of it builds over time.",
+        title: "Notice how you respond",
+        body: "Move something. Does it feel right there, or does it bother you? What you change on the map is saved in the note, so your sense of it builds over time.",
     },
 ];
 
@@ -31,11 +31,11 @@ export default function Home() {
             <section className="hero" aria-labelledby="hero-title">
                 <div className="heroCopy">
                     <p className="eyebrow">Hunch</p>
-                    <h1 id="hero-title">A language model doesn’t have your intuition.</h1>
+                    <h1 id="hero-title">Creative work depends on what you can feel.</h1>
                     <p className="heroIntro">
-                        It can write, draw and build. It can’t feel what you feel about the
-                        work. Hunch is a notes app for honing that intuition, with files you
-                        can write in, look at and move around.
+                        Intuition is a sense you have in your body, often before you can
+                        explain it. Hunch is a notes app that helps you form it, with notes
+                        to write in and pages to look at and move around.
                     </p>
                     <nav className="heroLinks" aria-label="On this page">
                         <a className="textLink textLinkDown" href="#idea">The idea</a>
@@ -54,9 +54,9 @@ export default function Home() {
                 </div>
                 <div className="splitBody">
                     <p>
-                        It is a felt sense, beyond words, and it still guides us: which design
-                        is right, which direction to take, what to build next. Making great
-                        things depends on it, and it grows with attention.
+                        It might be a pull towards one design, or an unease about another that
+                        you can’t put into words. That bodily sense guides creative work from
+                        the first idea to the last decision, and it grows with attention.
                     </p>
                 </div>
             </section>
@@ -65,13 +65,14 @@ export default function Home() {
                 <div className="splitColumns">
                     <div>
                         <p className="eyebrow">Notes and maps</p>
-                        <h2 id="files-title">One note, two ways to meet it.</h2>
+                        <h2 id="files-title">A note can’t feel.<br />It can prompt you to.</h2>
                     </div>
                     <div className="splitBody">
                         <p>
-                            Some of what you know is easier to write, and some is easier to see
-                            and move. So a note in Hunch can be two files: Markdown for the
-                            words, and HTML for working with them in whatever shape suits.
+                            Nothing on a screen is a felt sense. But put an idea in front of
+                            you, in words or in a shape you can move, and you respond to it. So
+                            a note in Hunch can be two files: Markdown for the words, and an
+                            HTML map for seeing them in whatever shape helps.
                         </p>
                     </div>
                 </div>
@@ -89,14 +90,14 @@ export default function Home() {
             <section className="split splitColumns" aria-labelledby="ai-title">
                 <div>
                     <p className="eyebrow">Where AI fits</p>
-                    <h2 id="ai-title">Let an agent make the map. The sensing is yours.</h2>
+                    <h2 id="ai-title">Let an agent make the map.<br />The sensing is yours.</h2>
                 </div>
                 <div className="splitBody">
                     <p>
-                        Describe how you want to see a note and an agent builds the page, using
-                        Apple Intelligence on your device or Claude Code, Codex or Antigravity
-                        on your Mac. Ask for another view whenever you like. Which one feels
-                        true, and what to do about it, is for you to sense.
+                        A language model has no body, so it can’t feel what you feel about the
+                        work. It can give you something to respond to. Describe how you want to
+                        see a note and an agent builds the map, using Apple Intelligence on your
+                        device or Claude Code, Codex or Antigravity on your Mac.
                     </p>
                 </div>
             </section>

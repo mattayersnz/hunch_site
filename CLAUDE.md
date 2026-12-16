@@ -6,9 +6,11 @@ then record the new commit in the Hunch repo.
 
 ## What the page is for
 
-Hunch is for forming your own intuition: a felt sense, beyond words, that guides creative,
-design and engineering decisions. A language model does not have yours. The page says that
-first, then shows how a note and its map (`.md` and `.html`) help you work with it.
+Intuition, a sense felt in the body, is key to the creative process. Notes and maps (`.md`
+and `.html`) are not that sense, and the page says so. They prompt it: you see an idea in
+words or in a shape you can move, and notice how you respond. The page says what intuition
+is first, then shows how a note and its map prompt it. An agent can make a map; it has no
+body, so the sensing stays the person's.
 
 Say only what the app does. It runs on Mac and iPhone. Command-line agents are Mac only.
 
