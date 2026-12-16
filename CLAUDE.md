@@ -30,6 +30,9 @@ Say only what the app does. It runs on Mac and iPhone. Command-line agents are M
 - `site/public/docs.md` is the docs for agents making maps. `site/app/docs` renders it, so
   https://hunch.tech/docs and `/docs.md` are the same words. Keep it in step with “HTML maps”
   in `hunch/Resources/config-README.md` in the Hunch repo. `npm test` checks its example.
+- `site/content/privacy.md` and `support.md` are https://hunch.tech/privacy and `/support`. The
+  App Store listing and the app's Settings link to them. When the app changes what it stores,
+  who an agent can send notes to or how it asks, change the privacy page and its date too.
 - The frame is `sandbox="allow-scripts"` with a no-network policy, as in the app. Keep both.
 
 Needs Node 22.18+. Vercel's Root Directory is `site`. There are no environment variables.

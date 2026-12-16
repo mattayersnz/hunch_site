@@ -154,7 +154,11 @@ export default function Home() {
 
             <footer>
                 <span>🇳🇿 Designed and built by Matt Ayers</span>
-                <a href="/docs">Docs for agents</a>
+                <nav aria-label="More about Hunch">
+                    <a href="/docs">Docs for agents</a>
+                    <a href="/support">Support</a>
+                    <a href="/privacy">Privacy</a>
+                </nav>
             </footer>
         </main>
     );
