@@ -10,24 +10,31 @@
 html, body { height: 100%; margin: 0; }
 body { display: flex; flex-direction: column; background: var(--page); color: var(--text);
   font: 14px/1.35 ui-sans-serif, system-ui, -apple-system, sans-serif; overflow: hidden; }
-header { padding: 18px 20px 0; }
+header, #field { width: calc(100% - 28px); max-width: 960px; margin: 0 auto; }
+header { padding: 16px 6px 12px; }
 h1 { margin: 0; font-size: 17px; font-weight: 570; letter-spacing: -.02em; }
 #status { min-height: 1.4em; margin: 4px 0 0; color: var(--quiet); font-size: 12px; }
-#field { position: relative; flex: 1; min-height: 300px; margin: 0 8px 14px; touch-action: none; }
-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
-ellipse { fill: none; stroke: var(--line); }
-ellipse.lit { stroke: var(--accent); stroke-opacity: .55; }
-#you { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: grid; justify-items: center;
-  gap: 7px; color: var(--quiet); font: 600 10px/1 ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
-#you i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px rgb(255 191 0 / 12%); }
-button { position: absolute; left: 0; top: 0; width: max-content; padding: 10px 12px; border: 1px solid var(--line);
-  border-radius: 0; background: #1b1b1a; color: var(--text); font: inherit; text-align: center; cursor: grab;
+#field { position: relative; flex: 1; min-height: 300px; margin-bottom: 14px; touch-action: none; }
+/* One room inside another, each a little closer to you. */
+.room { position: absolute; border: 1px solid var(--line); transition: border-color 160ms, background 160ms; }
+.room span, #you { color: var(--quiet); font: 600 10px/1 ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.room span { position: absolute; left: 14px; top: 11px; }
+.room.far { border-radius: 22px; background: #141413; }
+.room.middle { border-radius: 18px; background: #191918; }
+.room.near { border-radius: 14px; background: #20201e; }
+.room.lit { border-color: var(--accent); }
+.room.lit span { color: var(--accent); }
+#you { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; }
+#you i { width: 14px; height: 14px; border-radius: 5px; background: var(--accent); }
+button { position: absolute; left: 0; top: 0; width: max-content; padding: 8px 10px; border: 1px solid #3a3a36;
+  border-radius: 12px; background: #2c2c29; color: var(--text); font: inherit; text-align: center; cursor: grab;
   touch-action: none; user-select: none; -webkit-user-select: none; transition: transform 320ms cubic-bezier(.2, .8, .2, 1), border-color 160ms; }
-button:hover { border-color: #55554f; }
-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button:hover { border-color: #62625b; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 button.held { cursor: grabbing; border-color: var(--accent); z-index: 1; }
 button.held, button.new { transition: none; }
-@media (prefers-reduced-motion: reduce) { button { transition: none; } }
+@media (max-width: 480px) { button { padding: 8px 4px; font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { button, .room { transition: none; } }
 </style>
 </head>
 <body>
@@ -36,7 +43,9 @@ button.held, button.new { transition: none; }
   <p id="status" role="status">Move each one to where it feels.</p>
 </header>
 <div id="field">
-  <svg aria-hidden="true"><ellipse></ellipse><ellipse></ellipse><ellipse></ellipse></svg>
+  <div class="room far" aria-hidden="true"><span>far</span></div>
+  <div class="room middle" aria-hidden="true"><span>middle</span></div>
+  <div class="room near" aria-hidden="true"><span>near</span></div>
   <div id="you"><i></i>you</div>
 </div>
 <script>
@@ -62,57 +71,65 @@ function placeOption(text, index, place) {
 
 const field = document.getElementById("field");
 const status = document.getElementById("status");
-const rings = [...document.querySelectorAll("ellipse")];
+const rooms = PLACES.map(place => document.querySelector(".room." + place));
 const buttons = [];
 let current = "", options = [], saving = false;
 
-// Arcs spreading out from "you", in shares of the field's width and height.
-const ARCS = [[.5, .33], [.78, .61], [1.1, .88]];
-const BASE = 22;
+// Below the last row is the space "you" sits in.
+const YOU = 38;
 
+// Rows run far, middle, near from the top. Each room starts at its own row and holds the next.
 function geometry() {
-  const width = field.clientWidth, height = field.clientHeight - BASE;
-  return { width, height, arcs: ARCS.map(([x, y]) => [x * width, y * height]) };
+  const width = field.clientWidth, height = field.clientHeight;
+  const inset = width < 480 ? 8 : 14;
+  // Things stand clear of the innermost room's sides, so one can be in any room.
+  const left = 2 * inset + 4;
+  return { inset, left, row: (height - 2 * inset - YOU) / 3, column: (width - 2 * left) / options.length };
 }
 
-function heightOn(arc, offset) {
-  return arc[1] * Math.sqrt(Math.max(0, 1 - (offset / arc[0]) ** 2));
+// How many rooms in: far is the outermost.
+function depth(place) {
+  return 2 - PLACES.indexOf(place);
 }
 
-function put(button, x, up) {
-  const { width, height } = geometry();
-  // A tall label in a narrow window stays off the words above the field.
-  up = Math.min(up, height - button.offsetHeight / 2 - 10);
-  button.style.transform = `translate(${width / 2 + x - button.offsetWidth / 2}px, ${height - up - button.offsetHeight / 2}px)`;
+// The middle of a room's row, a little low to leave its name clear.
+function centreOf(place) {
+  return (depth(place) + .5) * geometry().row + 10;
+}
+
+function put(button, x, y) {
+  button.style.transform = `translate(${x - button.offsetWidth / 2}px, ${y - button.offsetHeight / 2}px)`;
 }
 
 function columnOf(i) {
-  return (i + .5) * geometry().width / options.length - geometry().width / 2;
+  const { left, column } = geometry();
+  return left + (i + .5) * column;
 }
 
 function light(place) {
-  rings.forEach((ring, i) => ring.classList.toggle("lit", PLACES[i] === place));
+  rooms.forEach((room, i) => room.classList.toggle("lit", PLACES[i] === place));
 }
 
 function draw() {
-  const { width, height, arcs } = geometry();
-  rings.forEach((ring, i) => {
-    for (const [key, value] of Object.entries({ cx: width / 2, cy: height, rx: arcs[i][0], ry: arcs[i][1] })) ring.setAttribute(key, value);
+  const { inset, row, column } = geometry();
+  rooms.forEach((room, i) => {
+    const deep = depth(PLACES[i]), edge = deep * inset + "px";
+    room.style.inset = `${deep * row}px ${edge} ${edge} ${edge}`;
   });
+  document.getElementById("you").style.bottom = 2 * inset + 12 + "px";
   while (buttons.length > options.length) buttons.pop().remove();
   while (buttons.length < options.length) buttons.push(makeButton(buttons.length));
   options.forEach((option, i) => {
     const button = buttons[i];
     button.textContent = option.name;
     button.setAttribute("aria-label", `${option.name}, ${option.place}. Arrow down brings it nearer, arrow up moves it away.`);
-    button.style.maxWidth = Math.min(190, width / options.length - 10) + "px";
-    if (!button.classList.contains("held")) put(button, columnOf(i), heightOn(arcs[PLACES.indexOf(option.place)], columnOf(i)));
+    button.style.maxWidth = Math.min(190, column - 8) + "px";
+    if (!button.classList.contains("held")) put(button, columnOf(i), centreOf(option.place));
   });
 }
 
-function nearest(i, up) {
-  const { arcs } = geometry();
-  const gaps = arcs.map(arc => Math.abs(heightOn(arc, columnOf(i)) - up));
+function nearest(y) {
+  const gaps = PLACES.map(place => Math.abs(centreOf(place) - y));
   return PLACES[gaps.indexOf(Math.min(...gaps))];
 }
 
@@ -148,19 +165,16 @@ function makeButton(i) {
     button.classList.add("held");
     light(options[i].place);
   };
-  const upFrom = event => {
-    const { height, arcs } = geometry();
-    return Math.max(heightOn(arcs[0], columnOf(i)) * .7, Math.min(height - button.offsetHeight / 2, height - (event.clientY - grab.top - grab.dy)));
-  };
+  const heightFrom = event => Math.max(centreOf("far"), Math.min(centreOf("near"), event.clientY - grab.top - grab.dy));
   button.onpointermove = event => {
     if (!grab) return;
-    const up = upFrom(event);
-    put(button, columnOf(i), up);
-    light(nearest(i, up));
+    const y = heightFrom(event);
+    put(button, columnOf(i), y);
+    light(nearest(y));
   };
   const drop = (event, keep) => {
     if (!grab) return;
-    const place = keep ? nearest(i, upFrom(event)) : options[i].place;
+    const place = keep ? nearest(heightFrom(event)) : options[i].place;
     grab = null;
     button.classList.remove("held");
     light(null);

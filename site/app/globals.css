@@ -8,6 +8,8 @@
     --quiet: #72716d;
     --line: #2a2a28;
     --accent: #ffbf00;
+    --radius: 20px;
+    --radius-control: 10px;
 }
 
 * {
@@ -195,13 +197,19 @@ button {
     max-width: 100%;
 }
 
+.demoFrame {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
 .demoToolbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     min-height: 54px;
-    padding: 0 14px 0 8px;
-    border: 1px solid var(--line);
+    padding: 0 18px 0 9px;
+    border-bottom: 1px solid var(--line);
     background: var(--surface);
 }
 
@@ -216,8 +224,9 @@ button {
     align-items: center;
     gap: 8px;
     min-height: 36px;
-    padding: 0 10px;
+    padding: 0 12px;
     border: 0;
+    border-radius: var(--radius-control);
     background: transparent;
     color: var(--quiet);
     font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -264,18 +273,15 @@ button {
 .demoLive i {
     width: 6px;
     height: 6px;
-    border-radius: 50%;
+    border-radius: 2px;
     background: var(--accent);
-    box-shadow: 0 0 0 3px rgb(255 191 0 / 10%);
 }
 
 /* One height for both views, so switching never moves the page. */
 .demoPanel {
     display: flex;
     flex-direction: column;
-    height: 500px;
-    border: 1px solid var(--line);
-    border-width: 0 1px;
+    height: 520px;
     background: #101010;
 }
 
@@ -322,8 +328,8 @@ button {
     align-items: center;
     justify-content: space-between;
     gap: 18px;
-    padding: 13px 14px 13px 20px;
-    border: 1px solid var(--line);
+    padding: 13px 13px 13px 20px;
+    border-top: 1px solid var(--line);
     background: var(--surface);
 }
 
@@ -344,9 +350,10 @@ button {
 }
 
 .demoActions button {
-    min-height: 34px;
-    padding: 0 10px;
+    min-height: 36px;
+    padding: 0 12px;
     border: 0;
+    border-radius: var(--radius-control);
     background: transparent;
     color: var(--muted);
     font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -355,7 +362,7 @@ button {
 }
 
 .demoActions .demoPrimaryAction {
-    padding: 0 12px;
+    padding: 0 14px;
     background: var(--accent);
     color: #101208;
 }
@@ -465,8 +472,11 @@ button {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1px;
+    overflow: hidden;
     margin: 0;
-    padding: 1px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
     background: var(--line);
     list-style: none;
 }

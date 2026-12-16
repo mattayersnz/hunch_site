@@ -37,55 +37,57 @@ export function NoteMapDemo({ exampleNote, mapHtml }: { exampleNote: string; map
     return (
         <div className="noteExample">
             <p className="eyebrow">Note ⇄ Map</p>
-            <div className="demoToolbar">
-                <div className="demoViews" role="group" aria-label="Example view">
-                    <button type="button" className="demoViewButton" aria-pressed={view === "note"} onClick={() => setView("note")}>
-                        <span>01</span> Note
-                    </button>
-                    <span className="demoArrow" aria-hidden="true">⇄</span>
-                    <button type="button" className="demoViewButton" aria-pressed={view === "map"} onClick={() => setView("map")}>
-                        <span>02</span> Map
-                    </button>
+            <div className="demoFrame">
+                <div className="demoToolbar">
+                    <div className="demoViews" role="group" aria-label="Example view">
+                        <button type="button" className="demoViewButton" aria-pressed={view === "note"} onClick={() => setView("note")}>
+                            <span>01</span> Note
+                        </button>
+                        <span className="demoArrow" aria-hidden="true">⇄</span>
+                        <button type="button" className="demoViewButton" aria-pressed={view === "map"} onClick={() => setView("map")}>
+                            <span>02</span> Map
+                        </button>
+                    </div>
+                    <span className="demoLive"><i aria-hidden="true" />Live</span>
                 </div>
-                <span className="demoLive"><i aria-hidden="true" />Live</span>
-            </div>
 
-            <div className="demoPanel">
-                {view === "note" ? (
-                    <>
-                        <label className="demoSourceLabel" htmlFor="home-note">
-                            Where the studio goes next.md
-                            <span>Change a word, or add a line starting with “. ”</span>
-                        </label>
-                        <textarea
-                            id="home-note"
-                            className="demoMarkdown"
-                            value={note}
-                            onChange={(event) => updateNote(event.target.value)}
-                            spellCheck={false}
-                            autoCapitalize="off"
-                        />
-                    </>
-                ) : (
-                    <>
-                        {/* Scripts and nothing else: no origin, no network, no reach into this page. */}
-                        <iframe ref={frameRef} className="demoMap" title="Map of the note" sandbox="allow-scripts" srcDoc={page} />
-                        <pre className="demoLines" aria-label="The same lines in the note">{placed.join("\n")}</pre>
-                    </>
-                )}
-            </div>
+                <div className="demoPanel">
+                    {view === "note" ? (
+                        <>
+                            <label className="demoSourceLabel" htmlFor="home-note">
+                                Where the studio goes next.md
+                                <span>Change a word, or add a line starting with “. ”</span>
+                            </label>
+                            <textarea
+                                id="home-note"
+                                className="demoMarkdown"
+                                value={note}
+                                onChange={(event) => updateNote(event.target.value)}
+                                spellCheck={false}
+                                autoCapitalize="off"
+                            />
+                        </>
+                    ) : (
+                        <>
+                            {/* Scripts and nothing else: no origin, no network, no reach into this page. */}
+                            <iframe ref={frameRef} className="demoMap" title="Map of the note" sandbox="allow-scripts" srcDoc={page} />
+                            <pre className="demoLines" aria-label="The same lines in the note">{placed.join("\n")}</pre>
+                        </>
+                    )}
+                </div>
 
-            <div className="demoFooter">
-                <p>
-                    {view === "note"
-                        ? "This note has a map. Open it and move things around."
-                        : "Drag one nearer or further away. The note follows."}
-                </p>
-                <div className="demoActions">
-                    {changed ? <button type="button" onClick={() => updateNote(exampleNote)}>Reset</button> : null}
-                    <button className="demoPrimaryAction" type="button" onClick={() => setView(view === "note" ? "map" : "note")}>
-                        {view === "note" ? "Open the map" : "Back to the note"} <span aria-hidden="true">→</span>
-                    </button>
+                <div className="demoFooter">
+                    <p>
+                        {view === "note"
+                            ? "This note has a map. Open it and move things around."
+                            : "Drag one nearer or further away. The note follows."}
+                    </p>
+                    <div className="demoActions">
+                        {changed ? <button type="button" onClick={() => updateNote(exampleNote)}>Reset</button> : null}
+                        <button className="demoPrimaryAction" type="button" onClick={() => setView(view === "note" ? "map" : "note")}>
+                            {view === "note" ? "Open the map" : "Back to the note"} <span aria-hidden="true">→</span>
+                        </button>
+                    </div>
                 </div>
             </div>
             <p className="demoFiles">
