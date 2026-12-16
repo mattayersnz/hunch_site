@@ -19,9 +19,6 @@
     ]
   },
   "include": [
-    "packages/**/*.ts",
-    "examples/**/*.ts",
-    "tests/**/*.ts",
-    "scripts/**/*.ts"
+    "tests/**/*.ts"
   ]
 }

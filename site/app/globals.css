@@ -47,19 +47,13 @@ h3 {
     letter-spacing: -.035em;
 }
 
-h1 {
-    max-width: 11.5ch;
-    margin-bottom: 28px;
-    font-size: clamp(3.5rem, 5.5vw, 5.25rem);
-    font-weight: 570;
-    line-height: .96;
-}
-
+h1,
 h2 {
     margin-bottom: 24px;
     font-size: clamp(2rem, 4.2vw, 4rem);
     font-weight: 560;
     line-height: 1.04;
+    text-wrap: balance;
 }
 
 h3 {
@@ -104,43 +98,16 @@ h3 {
     line-height: 1.52;
 }
 
-.heroActions {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 18px 28px;
-    /* Sits on the demo panel's bottom edge: the copy column stretches to the
-       panel's height and the auto margin takes the slack. The padding is the
-       least space under the intro, for when the columns stack. */
-    margin-top: auto;
-    padding-top: clamp(64px, 5vw, 92px);
-}
-
-/* While the diagram is showing, the copy column keeps the Markdown view's
-   height rather than stretching to the diagram's, so the links stay put.
-   Side by side only: stacked, the column is as tall as its own copy. */
-@media (min-width: 1081px) {
-    .hero[data-demo-view="model"] .heroCopy {
-        align-self: start;
-        min-height: var(--demo-markdown-height, auto);
-    }
-}
-
-/* Three links and nothing else: the App Store badge has its own section
-   further down, so the hero is about the tool rather than the app. */
 .heroLinks {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 0 24px;
-}
-
-.heroActions p {
-    max-width: 150px;
-    margin: 0;
-    color: var(--quiet);
-    font-size: 13px;
-    line-height: 1.45;
+    /* The copy column stretches to the demo's height and the auto margin takes the
+       slack, so the links sit level with its foot. The padding is the least space
+       under the intro, for when the columns stack. */
+    margin-top: auto;
+    padding-top: clamp(64px, 5vw, 92px);
 }
 
 .appStoreLink {
@@ -164,9 +131,9 @@ h3 {
     height: 40px;
 }
 
-/* The eyebrow's type, so the two links read as labels of the page rather than
-   as body links: no underline, and an arrow that says they go somewhere. */
-.agentLink {
+/* The eyebrow's type, so links read as labels of the page rather than as body links:
+   no underline, and an arrow that says where they go. */
+.textLink {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -180,351 +147,52 @@ h3 {
     transition: color 160ms ease;
 }
 
-.agentLink::after {
+.textLink::after {
     content: "\2192";
     color: var(--quiet);
     letter-spacing: 0;
     transition: color 160ms ease, transform 160ms ease;
 }
 
-.agentLink:hover,
-.agentLink:hover::after {
+.textLink:hover,
+.textLink:hover::after {
     color: var(--accent);
 }
 
-.agentLink:hover::after {
+.textLink:hover::after {
     transform: translateX(3px);
 }
 
 /* A link to a section of this page points down, not away. */
-.agentLinkDown::after {
+.textLinkDown::after {
     content: "\2193";
 }
 
-.agentLinkDown:hover::after {
+.textLinkDown:hover::after {
     transform: translateY(3px);
 }
 
-.agentLink:focus-visible {
+.textLink:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 4px;
 }
 
-.docsShell {
-    width: min(920px, calc(100% - clamp(32px, 8vw, 112px)));
-    padding: 36px 0 112px;
-}
-
-.docsNav {
-    display: flex;
-    justify-content: space-between;
-    gap: 24px;
-    margin-bottom: 76px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--line);
-}
-
-.docsNav a,
-.protocol a {
-    color: var(--text);
-    text-underline-offset: 4px;
-}
-
-.protocol > h1 {
-    max-width: 14ch;
-}
-
-.protocol h2 {
-    margin-top: 82px;
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-}
-
-.protocol h3 {
-    margin-top: 42px;
-}
-
-.protocol p,
-.protocol li {
-    max-width: 760px;
-}
-
-.protocol li + li {
-    margin-top: 7px;
-}
-
-.protocol pre {
-    max-width: 100%;
-    overflow-x: auto;
-    margin: 30px 0;
-    padding: 24px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: #d7d6d1;
-    font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-.protocol code:not(pre code) {
-    padding: 2px 5px;
-    background: var(--surface-raised);
-    color: var(--text);
-    font: .88em ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-.protocol blockquote {
-    margin: 28px 0;
-    padding-left: 20px;
-    border-left: 2px solid var(--accent);
-}
-
-.accountShell {
-    width: min(1000px, calc(100% - clamp(32px, 8vw, 112px)));
-    margin: 0 auto;
-    padding: 36px 0 120px;
-}
-
-.accountNarrow {
-    width: min(680px, calc(100% - 32px));
-}
-
-.accountNav {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    min-height: 44px;
-    margin-bottom: 76px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--line);
-    font-size: 14px;
-}
-
-.accountNav span {
-    margin-left: auto;
-    color: var(--quiet);
-}
-
-.accountNav a,
-.accountShell a {
-    color: var(--text);
-    text-underline-offset: 4px;
-}
-
-.accountShell > h1 {
-    max-width: 13ch;
-}
-
-.accountIntro {
-    max-width: 680px;
-    margin-bottom: 44px;
-    color: #c1c0bb;
-    font-size: 1.15rem;
-}
-
-.stackForm,
-.inlineForm {
-    display: flex;
-    align-items: end;
-    gap: 14px;
-}
-
-.stackForm {
-    flex-direction: column;
-    align-items: stretch;
-    max-width: 480px;
-}
-
-label {
-    display: grid;
-    gap: 8px;
-    color: var(--text);
-    font-size: 13px;
-}
-
-input,
-select,
 button {
-    min-height: 44px;
-    border: 1px solid var(--line);
-    border-radius: 0;
-    background: var(--surface);
-    color: var(--text);
-    font: inherit;
-}
-
-input,
-select {
-    min-width: 250px;
-    padding: 9px 12px;
-}
-
-button {
-    padding: 9px 16px;
-    background: var(--accent);
-    color: #101208;
-    cursor: pointer;
-    font-weight: 650;
-}
-
-button:hover {
-    filter: brightness(1.08);
-}
-
-.linkButton {
-    min-height: 0;
-    padding: 0;
     border: 0;
+    border-radius: 0;
     background: transparent;
     color: var(--text);
-    font-weight: 400;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    cursor: pointer;
 }
 
-.secondaryButton {
-    background: transparent;
-    color: var(--text);
-    font-weight: 500;
-}
-
-.dangerButton {
-    background: #d95d51;
-    color: #160604;
-}
-
-.notice,
-.errorNotice {
-    margin: 0 0 24px;
-    padding: 14px 16px;
-    border-left: 3px solid var(--accent);
-    background: var(--surface);
-}
-
-.errorNotice {
-    border-color: #d95d51;
-}
-
-.consentCard,
-.dashboardSection,
-.dangerZone {
-    margin-top: 64px;
-    padding-top: 40px;
-    border-top: 1px solid var(--line);
-}
-
-.consentCard h2,
-.dashboardSection h2,
-.dangerZone h2 {
-    font-size: 2rem;
-}
-
-.consentCard {
-    margin: 0 0 28px;
-    padding: 28px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-}
-
-.consentCard h2 {
-    margin-bottom: 16px;
-}
-
-.consentActions {
-    display: flex;
-    gap: 12px;
-}
-
-.finePrint,
-small {
-    color: var(--quiet);
-    font-size: 12px;
-}
-
-.finePrint {
-    margin-top: 26px;
-    overflow-wrap: anywhere;
-}
-
-.modelList,
-.compactList {
-    border-top: 1px solid var(--line);
-}
-
-.modelRow,
-.compactList > div {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--line);
-    text-decoration: none;
-}
-
-.modelRow > span:first-child,
-.compactList span {
-    display: grid;
-}
-
-.modelRow:hover strong {
-    color: var(--accent);
-}
-
-.compactList {
-    margin-top: 32px;
-}
-
-.dangerZone {
-    border-color: #633832;
-}
-
-.checkLabel {
-    display: flex;
-    align-items: center;
-    grid-template-columns: none;
-    margin-bottom: 16px;
-}
-
-.checkLabel input {
-    min-width: 0;
-    min-height: 0;
-}
-
-@media (max-width: 620px) {
-    .accountNav {
-        flex-wrap: wrap;
-        margin-bottom: 48px;
-    }
-
-    .accountNav span {
-        width: 100%;
-        margin-left: 0;
-    }
-
-    .inlineForm,
-    .modelRow,
-    .compactList > div {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    input,
-    select {
-        width: 100%;
-        min-width: 0;
-    }
-}
-
-.modelExample > .eyebrow {
+.noteExample > .eyebrow {
     margin: 0 0 18px;
 }
 
-.modelExample {
+.noteExample {
     width: 100%;
     min-width: 0;
     max-width: 100%;
-}
-
-.transformDemo {
-    min-width: 0;
 }
 
 .demoToolbar {
@@ -601,9 +269,13 @@ small {
     box-shadow: 0 0 0 3px rgb(255 191 0 / 10%);
 }
 
-.demoSourcePanel {
+/* One height for both views, so switching never moves the page. */
+.demoPanel {
+    display: flex;
+    flex-direction: column;
+    height: 500px;
     border: 1px solid var(--line);
-    border-top: 0;
+    border-width: 0 1px;
     background: #101010;
 }
 
@@ -615,8 +287,6 @@ small {
     padding: 18px 20px 14px;
     color: var(--text);
     font: 600 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
-    letter-spacing: .08em;
-    text-transform: uppercase;
 }
 
 .demoSourceLabel span {
@@ -630,9 +300,9 @@ small {
 
 .demoMarkdown {
     display: block;
+    flex: 1;
     width: 100%;
-    min-height: 430px;
-    resize: vertical;
+    resize: none;
     padding: 8px 20px 24px;
     border: 0;
     border-radius: 0;
@@ -653,7 +323,7 @@ small {
     justify-content: space-between;
     gap: 18px;
     padding: 13px 14px 13px 20px;
-    border-top: 1px solid var(--line);
+    border: 1px solid var(--line);
     background: var(--surface);
 }
 
@@ -700,85 +370,44 @@ small {
     transform: translateX(2px);
 }
 
-.demoModelPanel {
-    min-width: 0;
+.demoMap {
+    display: block;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    border: 0;
+    color-scheme: dark;
 }
 
-.demoModelPanel > .heroModel,
-.demoInvalid {
-    padding-top: 28px;
-}
-
-.demoModelFooter {
-    margin-top: 20px;
-    border: 1px solid var(--line);
-}
-
-.demoInvalid {
-    min-height: 480px;
-    padding: 48px 30px;
-    border: 1px solid var(--line);
-    border-top: 0;
-    background: var(--surface);
-}
-
-.demoInvalid .eyebrow {
-    margin-bottom: 16px;
-}
-
-.demoInvalid h3 {
-    font-size: 1.8rem;
-}
-
-.demoInvalid ul {
-    margin: 28px 0 0;
-    padding-left: 20px;
+.demoLines {
+    overflow: auto;
+    flex: none;
+    max-height: 104px;
+    margin: 0;
+    padding: 12px 20px;
+    border-top: 1px solid var(--line);
     color: var(--muted);
     font: 12px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: pre-wrap;
 }
 
-.hm.heroModel {
-    min-height: 0;
-    background: transparent;
+.demoFiles {
+    margin: 14px 0 0;
+    color: var(--quiet);
+    font-size: 12px;
 }
 
-.heroModel .hm-page {
-    width: 100%;
-    margin: 0;
-    padding: 0;
+.demoFiles a {
+    color: var(--muted);
+    text-underline-offset: 3px;
 }
 
-.heroModel .hm-head {
-    margin-bottom: 24px;
+.demoFiles a:hover {
+    color: var(--accent);
 }
 
-.heroModel .hm-kicker {
-    display: none;
-}
-
-.heroModel .hm-head h1 {
-    margin-top: 0;
-}
-
-.heroModel .hm-premise {
-    font-size: 15px;
-}
-
-.heroModel .hm-card {
-    padding-right: 10px;
-    padding-left: 10px;
-}
-
-.heroModel .hm-legend {
-    grid-template-columns: 1fr;
-    min-width: 0;
-    max-width: 100%;
-}
-
-.heroModel .hm-legend li {
-    min-width: 0;
-    grid-template-columns: 22px minmax(0, 1fr);
-    overflow-wrap: anywhere;
+.demoFiles code {
+    font: .95em ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .why,
@@ -811,10 +440,6 @@ small {
     font-size: 1.15rem;
 }
 
-.why em {
-    color: var(--text);
-}
-
 .process {
     padding: clamp(96px, 10vw, 132px) 0;
 }
@@ -824,6 +449,12 @@ small {
     grid-template-columns: minmax(190px, .75fr) minmax(0, 2.25fr);
     gap: clamp(40px, 6vw, 84px);
     margin-bottom: 68px;
+}
+
+.sectionHeading div > p {
+    max-width: 700px;
+    margin-bottom: 0;
+    font-size: 1.15rem;
 }
 
 .sectionHeading .eyebrow {
@@ -899,14 +530,9 @@ footer {
         padding-top: 80px;
     }
 
-    .modelExample {
+    .noteExample {
         width: min(720px, 100%);
         margin: 0 auto;
-    }
-
-    h1 {
-        max-width: 10.5ch;
-        font-size: clamp(3.8rem, 9vw, 5.75rem);
     }
 }
 
@@ -946,12 +572,6 @@ footer {
         width: calc(100% - 32px);
     }
 
-    h1 {
-        max-width: 11ch;
-        margin-bottom: 24px;
-        font-size: clamp(3.1rem, 15vw, 4.25rem);
-    }
-
     .hero {
         gap: 56px;
         padding: 56px 0 72px;
@@ -961,15 +581,8 @@ footer {
         font-size: 1.08rem;
     }
 
-    .heroActions {
-        align-items: flex-start;
-        flex-direction: column;
-        margin-top: 0;
+    .heroLinks {
         padding-top: 36px;
-    }
-
-    .heroActions p {
-        max-width: none;
     }
 
     .why,
@@ -978,7 +591,7 @@ footer {
         padding: 76px 0;
     }
 
-    .modelExample > .eyebrow {
+    .noteExample > .eyebrow {
         margin-bottom: 14px;
     }
 
@@ -1005,10 +618,11 @@ footer {
     }
 
     .demoMarkdown {
-        min-height: 450px;
-        padding-right: 16px;
-        padding-left: 16px;
         font-size: 12px;
+    }
+
+    .demoPanel {
+        height: 540px;
     }
 
     .demoFooter p {
@@ -1019,23 +633,6 @@ footer {
         width: 100%;
         justify-content: flex-start;
         flex-wrap: wrap;
-    }
-
-    .heroModel .hm-head {
-        margin-bottom: 22px;
-    }
-
-    .heroModel .hm-premise {
-        font-size: 14px;
-    }
-
-    .heroModel .hm-card {
-        padding-right: 0;
-        padding-left: 0;
-    }
-
-    .heroModel .hm-legend {
-        gap: 18px;
     }
 
     .steps li {
@@ -1055,9 +652,13 @@ footer {
     }
 
     .appStoreLink,
-    .agentLink,
-    .agentLink::after,
+    .textLink,
+    .textLink::after,
     .demoPrimaryAction span {
         transition: none;
     }
+}
+
+.notFound {
+    padding: clamp(96px, 18vw, 220px) 0;
 }

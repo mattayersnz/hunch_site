@@ -1,78 +1,75 @@
-import { PAGE_CSS, THEME_CSS } from "@hunch/model";
-import { ModelTransformDemo } from "./model-transform-demo";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { NoteMapDemo } from "./note-map-demo";
 
 const appStoreUrl = "https://apps.apple.com/nz/app/hunch/id6737346341";
 
-const rendererCss = `${THEME_CSS}${PAGE_CSS.replace("body{", ".hm{")}`;
+// Read while the page is built. The demo runs the same two files it offers for download.
+const example = (name: string) => readFileSync(join(process.cwd(), "public", "maps", name), "utf8");
 
 const steps = [
     {
         number: "01",
-        title: "Reveal the assumptions",
-        body: "Showing who is involved, what they do, and what they think makes the assumptions behind an idea visible.",
+        title: "Write what you notice",
+        body: "A note is plain Markdown. A few words are enough to hold something you can’t explain yet, so you can come back to it.",
     },
     {
         number: "02",
-        title: "Get specific feedback",
-        body: "People can respond to the individual parts that resonate or differ, rather than judging the whole idea at once.",
+        title: "Give it a map",
+        body: "A map is an HTML page made for that one note: a board, a timeline, or options you move closer and further away. Ask an agent for one, or write your own.",
     },
     {
         number: "03",
-        title: "Learn what to change",
-        body: "Each response stays connected to the part it concerns, so you can see what holds, what needs work, and what is missing.",
+        title: "Move things, and notice",
+        body: "Moving something can tell you what reading it didn’t. What you change on the map is saved in the note, so your sense of it builds over time.",
     },
 ];
-
-function AppStoreLink({ className = "" }: { className?: string }) {
-    return (
-        <a className={`appStoreLink ${className}`.trim()} href={appStoreUrl} aria-label="Download Hunch on the App Store">
-            <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
-        </a>
-    );
-}
 
 export default function Home() {
     return (
         <main>
-            <style dangerouslySetInnerHTML={{ __html: rendererCss }} />
             <section className="hero" aria-labelledby="hero-title">
                 <div className="heroCopy">
-                    <p className="eyebrow">Hunch models</p>
-                    <h2 id="hero-title">A tool to get feedback on your hunches.</h2>
+                    <p className="eyebrow">Hunch</p>
+                    <h1 id="hero-title">A language model can’t have your hunch.</h1>
                     <p className="heroIntro">
-                        A hunch model turns an idea into scenes with people, places, actions,
-                        and thoughts. Any person or AI agent can use this tool to create and
-                        share one, then learn what matches, what differs, and what is missing.
+                        It can write, draw and build. It can’t feel what you feel about the
+                        work. Hunch is a notes app for honing that intuition, with files you
+                        can write in, look at and move around.
                     </p>
-                    <div className="heroActions">
-                        <nav className="heroLinks" aria-label="Hunch models">
-                            <a className="agentLink" href="/agents">Create with any agent</a>
-                            <a className="agentLink" href="/dashboard">Your models</a>
-                            <a className="agentLink agentLinkDown" href="#app">The Hunch app</a>
-                        </nav>
-                    </div>
+                    <nav className="heroLinks" aria-label="On this page">
+                        <a className="textLink textLinkDown" href="#idea">The idea</a>
+                        <a className="textLink textLinkDown" href="#files">Notes and maps</a>
+                        <a className="textLink textLinkDown" href="#app">The Hunch app</a>
+                    </nav>
                 </div>
 
-                <ModelTransformDemo />
+                <NoteMapDemo exampleNote={example("studio.md")} mapHtml={example("studio.html")} />
             </section>
 
-            <section className="why" aria-labelledby="why-title">
-                <p className="eyebrow">What it is</p>
+            <section className="why" id="idea" aria-labelledby="idea-title">
+                <p className="eyebrow">The idea</p>
                 <div>
-                    <h2 id="why-title">A small model for a useful conversation.</h2>
+                    <h2 id="idea-title">A hunch is felt before it is said.</h2>
                     <p>
-                        Each scene combines simple visual pieces with plain language to show
-                        a situation and the people in it. The model is a humble starting
-                        point, not a finished answer. It asks one question:
-                        <em> is this how it is for you?</em>
+                        It is a felt sense, beyond words, and it still guides us: which design
+                        is right, which direction to take, what to build next. Making great
+                        things depends on it, and it grows with attention.
                     </p>
                 </div>
             </section>
 
-            <section className="process" aria-labelledby="process-title">
+            <section className="process" id="files" aria-labelledby="files-title">
                 <div className="sectionHeading">
-                    <p className="eyebrow">Why it is useful</p>
-                    <h2 id="process-title">See the idea more clearly.</h2>
+                    <p className="eyebrow">Notes and maps</p>
+                    <div>
+                        <h2 id="files-title">One note, two ways to meet it.</h2>
+                        <p>
+                            Some of what you know is easier to write, and some is easier to see
+                            and move. So a note in Hunch can be two files: Markdown for the
+                            words, and HTML for working with them in whatever shape suits.
+                        </p>
+                    </div>
                 </div>
                 <ol className="steps">
                     {steps.map((step) => (
@@ -85,30 +82,32 @@ export default function Home() {
                 </ol>
             </section>
 
-            <section className="closing" aria-labelledby="closing-title">
+            <section className="why" aria-labelledby="ai-title">
+                <p className="eyebrow">Where AI fits</p>
                 <div>
-                    <p className="eyebrow">Create one</p>
-                    <h2 id="closing-title">Make your hunch concrete.</h2>
+                    <h2 id="ai-title">Let an agent make the map. The sensing is yours.</h2>
                     <p>
-                        Hunch models is a tool of its own, and you do not need an app to
-                        use it. Ask any agent that supports MCP to create and publish a
-                        model from Markdown, then share the link.
+                        Describe how you want to see a note and an agent builds the page, using
+                        Apple Intelligence on your device or Claude Code, Codex or Antigravity
+                        on your Mac. Ask for another view whenever you like. Which one feels
+                        true, and what to do about it, is for you to sense.
                     </p>
                 </div>
-                <a className="agentLink" href="/agents">Create with any agent</a>
             </section>
 
             <section className="closing" id="app" aria-labelledby="app-title">
                 <div>
                     <p className="eyebrow">The Hunch app</p>
-                    <h2 id="app-title">A Markdown editor with hunch models built in.</h2>
+                    <h2 id="app-title">Plain files, in a folder you choose.</h2>
                     <p>
-                        Hunch is a separate app for writing notes in Markdown. It is one way
-                        to use this tool: write a model as a note, preview it as you type,
-                        publish it here, and read each response beside the line it is about.
+                        Hunch is a Markdown editor for Mac and iPhone. Notes and maps stay
+                        together in your folder, with no account. Maps run offline, and can
+                        read or change only their own note, once you allow it.
                     </p>
                 </div>
-                <AppStoreLink />
+                <a className="appStoreLink" href={appStoreUrl} aria-label="Download Hunch on the App Store">
+                    <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
+                </a>
             </section>
 
             <footer>

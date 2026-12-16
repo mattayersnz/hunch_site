@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Near and far</title>
+<style>
+:root { color-scheme: dark; --page: #101010; --line: #2a2a28; --quiet: #8a8984; --text: #f2f1ed; --accent: #ffbf00; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: var(--page); color: var(--text);
+  font: 14px/1.35 ui-sans-serif, system-ui, -apple-system, sans-serif; overflow: hidden; }
+header { padding: 18px 20px 0; }
+h1 { margin: 0; font-size: 17px; font-weight: 570; letter-spacing: -.02em; }
+#status { min-height: 1.4em; margin: 4px 0 0; color: var(--quiet); font-size: 12px; }
+#field { position: relative; flex: 1; min-height: 300px; margin: 0 8px 14px; touch-action: none; }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+ellipse { fill: none; stroke: var(--line); }
+ellipse.lit { stroke: var(--accent); stroke-opacity: .55; }
+#you { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: grid; justify-items: center;
+  gap: 7px; color: var(--quiet); font: 600 10px/1 ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+#you i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px rgb(255 191 0 / 12%); }
+button { position: absolute; left: 0; top: 0; width: max-content; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 0; background: #1b1b1a; color: var(--text); font: inherit; text-align: center; cursor: grab;
+  touch-action: none; user-select: none; -webkit-user-select: none; transition: transform 320ms cubic-bezier(.2, .8, .2, 1), border-color 160ms; }
+button:hover { border-color: #55554f; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button.held { cursor: grabbing; border-color: var(--accent); z-index: 1; }
+button.held, button.new { transition: none; }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Near and far</h1>
+  <p id="status" role="status">Move each one to where it feels.</p>
+</header>
+<div id="field">
+  <svg aria-hidden="true"><ellipse></ellipse><ellipse></ellipse><ellipse></ellipse></svg>
+  <div id="you"><i></i>you</div>
+</div>
+<script>
+// Every ". " line in the note is something to place. How near it feels is written at the
+// end of its own line, so the note reads the same without this page.
+const PLACES = ["near", "middle", "far"];
+const LINE = /^(\. )(.*?)(?: :: (near|middle|far))?(\s*)$/;
+
+function readOptions(text) {
+  return text.split("\n").flatMap((line, index) => {
+    const match = LINE.exec(line);
+    // Something nobody has placed yet starts far away.
+    return match && match[2].trim() ? [{ index, name: match[2].trim(), place: match[3] || "far" }] : [];
+  });
+}
+
+function placeOption(text, index, place) {
+  const lines = text.split("\n");
+  lines[index] = lines[index].replace(LINE, (_, bullet, name, old, end) => bullet + name + " :: " + place + end);
+  return lines.join("\n");
+}
+// --- drawing
+
+const field = document.getElementById("field");
+const status = document.getElementById("status");
+const rings = [...document.querySelectorAll("ellipse")];
+const buttons = [];
+let current = "", options = [], saving = false;
+
+// Arcs spreading out from "you", in shares of the field's width and height.
+const ARCS = [[.5, .33], [.78, .61], [1.1, .88]];
+const BASE = 22;
+
+function geometry() {
+  const width = field.clientWidth, height = field.clientHeight - BASE;
+  return { width, height, arcs: ARCS.map(([x, y]) => [x * width, y * height]) };
+}
+
+function heightOn(arc, offset) {
+  return arc[1] * Math.sqrt(Math.max(0, 1 - (offset / arc[0]) ** 2));
+}
+
+function put(button, x, up) {
+  const { width, height } = geometry();
+  // A tall label in a narrow window stays off the words above the field.
+  up = Math.min(up, height - button.offsetHeight / 2 - 10);
+  button.style.transform = `translate(${width / 2 + x - button.offsetWidth / 2}px, ${height - up - button.offsetHeight / 2}px)`;
+}
+
+function columnOf(i) {
+  return (i + .5) * geometry().width / options.length - geometry().width / 2;
+}
+
+function light(place) {
+  rings.forEach((ring, i) => ring.classList.toggle("lit", PLACES[i] === place));
+}
+
+function draw() {
+  const { width, height, arcs } = geometry();
+  rings.forEach((ring, i) => {
+    for (const [key, value] of Object.entries({ cx: width / 2, cy: height, rx: arcs[i][0], ry: arcs[i][1] })) ring.setAttribute(key, value);
+  });
+  while (buttons.length > options.length) buttons.pop().remove();
+  while (buttons.length < options.length) buttons.push(makeButton(buttons.length));
+  options.forEach((option, i) => {
+    const button = buttons[i];
+    button.textContent = option.name;
+    button.setAttribute("aria-label", `${option.name}, ${option.place}. Arrow down brings it nearer, arrow up moves it away.`);
+    button.style.maxWidth = Math.min(190, width / options.length - 10) + "px";
+    if (!button.classList.contains("held")) put(button, columnOf(i), heightOn(arcs[PLACES.indexOf(option.place)], columnOf(i)));
+  });
+}
+
+function nearest(i, up) {
+  const { arcs } = geometry();
+  const gaps = arcs.map(arc => Math.abs(heightOn(arc, columnOf(i)) - up));
+  return PLACES[gaps.indexOf(Math.min(...gaps))];
+}
+
+async function move(i, place) {
+  const option = options[i];
+  if (!option || option.place === place || saving) return draw();
+  saving = true;
+  const original = current;
+  try {
+    render(await hunch.write(placeOption(original, option.index, place), original));
+    status.textContent = place === "middle" ? `${option.name}: somewhere in the middle` : `${option.name}: ${place}`;
+  } catch (error) {
+    // The note changed underneath. Show what it says now and leave the next move to the person.
+    status.textContent = "Not saved. " + (error.message || error);
+    try { render(await hunch.read()); } catch { draw(); }
+  } finally {
+    saving = false;
+  }
+}
+
+function makeButton(i) {
+  const button = document.createElement("button");
+  button.type = "button";
+  // Appears in its place. Only a move is animated.
+  button.className = "new";
+  requestAnimationFrame(() => requestAnimationFrame(() => button.classList.remove("new")));
+  let grab = null;
+  button.onpointerdown = event => {
+    if (saving || event.button) return;
+    const box = field.getBoundingClientRect();
+    grab = { top: box.top, dy: event.clientY - button.getBoundingClientRect().top - button.offsetHeight / 2 };
+    button.setPointerCapture(event.pointerId);
+    button.classList.add("held");
+    light(options[i].place);
+  };
+  const upFrom = event => {
+    const { height, arcs } = geometry();
+    return Math.max(heightOn(arcs[0], columnOf(i)) * .7, Math.min(height - button.offsetHeight / 2, height - (event.clientY - grab.top - grab.dy)));
+  };
+  button.onpointermove = event => {
+    if (!grab) return;
+    const up = upFrom(event);
+    put(button, columnOf(i), up);
+    light(nearest(i, up));
+  };
+  const drop = (event, keep) => {
+    if (!grab) return;
+    const place = keep ? nearest(i, upFrom(event)) : options[i].place;
+    grab = null;
+    button.classList.remove("held");
+    light(null);
+    move(i, place);
+  };
+  button.onpointerup = event => drop(event, true);
+  button.onpointercancel = event => drop(event, false);
+  button.onkeydown = event => {
+    const step = { ArrowDown: -1, ArrowUp: 1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    move(i, PLACES[Math.max(0, Math.min(2, PLACES.indexOf(options[i].place) + step))]);
+  };
+  field.append(button);
+  return button;
+}
+
+function render(text) {
+  current = text;
+  options = readOptions(text);
+  const title = text.split("\n").find(line => line.startsWith("# "));
+  if (title) document.querySelector("h1").textContent = title.slice(2).trim();
+  if (!options.length) status.textContent = "Add a line starting with “. ” to the note to place it here.";
+  draw();
+}
+
+async function start() {
+  try {
+    render(await hunch.read());
+    hunch.onChange(render);
+    new ResizeObserver(draw).observe(field);
+  } catch (error) {
+    status.textContent = window.hunch ? "This map needs your permission to read the note." : "Open this map in Hunch.";
+  }
+}
+start();
+</script>
+</body>
+</html>
