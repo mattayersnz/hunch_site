@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { CopyDocsLink } from "./copy-docs-link";
 import { NoteMapDemo } from "./note-map-demo";
 import { Uses } from "./uses";
 
@@ -126,6 +127,11 @@ export default function Home() {
                         see a note and an agent builds the map, using Apple Intelligence on your
                         device or Claude Code, Codex or Antigravity on your Mac.
                     </p>
+                    <p className="agentDocs">
+                        Using another agent? Give it <a href="/docs">the docs</a>. They cover what
+                        a map can do and where to save it.
+                    </p>
+                    <CopyDocsLink />
                 </div>
             </section>
 
@@ -148,6 +154,7 @@ export default function Home() {
 
             <footer>
                 <span>🇳🇿 Designed and built by Matt Ayers</span>
+                <a href="/docs">Docs for agents</a>
             </footer>
         </main>
     );

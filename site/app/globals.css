@@ -693,6 +693,219 @@ footer {
     text-transform: uppercase;
 }
 
+footer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--accent);
+}
+
+.copyLink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: min(440px, 100%);
+    padding: 6px 6px 6px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.copyLink code {
+    overflow: hidden;
+    color: var(--muted);
+    font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    user-select: all;
+}
+
+.copyLink button {
+    flex: none;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: var(--radius-control);
+    background: var(--accent);
+    color: #101208;
+    font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.copyLink button:focus-visible,
+.docsText a:focus-visible,
+.docsContents a:focus-visible,
+footer a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.splitBody .agentDocs {
+    margin: 20px 0 18px;
+}
+
+.agentDocs a,
+.docsText a {
+    color: var(--text);
+    text-underline-offset: 3px;
+}
+
+.agentDocs a:hover,
+.docsText a:hover {
+    color: var(--accent);
+}
+
+.docsHeader {
+    padding: clamp(40px, 5vw, 64px) 0 clamp(48px, 5vw, 72px);
+}
+
+.docsHeader h1 {
+    max-width: 800px;
+    margin-top: clamp(32px, 4vw, 48px);
+}
+
+.docsShare {
+    margin-top: 32px;
+}
+
+.docsShare p {
+    margin-bottom: 12px;
+}
+
+.textLinkBack::after {
+    content: none;
+}
+
+.textLinkBack::before {
+    content: "\2190";
+    color: var(--quiet);
+    letter-spacing: 0;
+}
+
+.docsBody {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 760px);
+    gap: clamp(40px, 6vw, 96px);
+    padding: clamp(48px, 5vw, 72px) 0 96px;
+    border-top: 1px solid var(--line);
+}
+
+.docsContents {
+    position: sticky;
+    top: 32px;
+    align-self: start;
+}
+
+.docsContents ul {
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.docsContents li a {
+    display: block;
+    padding: 6px 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.docsContents li a:hover {
+    color: var(--accent);
+}
+
+.docsText h2 {
+    margin: 64px 0 18px;
+    font-size: 1.8rem;
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    scroll-margin-top: 32px;
+}
+
+.docsText h3 {
+    margin: 40px 0 12px;
+}
+
+.docsText p,
+.docsText ul,
+.docsText ol {
+    margin: 0 0 18px;
+}
+
+.docsText ul,
+.docsText ol {
+    padding-left: 22px;
+}
+
+.docsText li {
+    margin-bottom: 8px;
+}
+
+.docsText li::marker {
+    color: var(--quiet);
+}
+
+.docsText strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.docsText code {
+    color: var(--text);
+    font: .88em ui-monospace, SFMono-Regular, Menlo, monospace;
+    overflow-wrap: anywhere;
+}
+
+.docsText td code {
+    overflow-wrap: normal;
+}
+
+.docsText pre {
+    overflow: auto;
+    max-height: 560px;
+    margin: 0 0 24px;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.docsText pre code {
+    color: #d7d6d1;
+    font-size: 13px;
+    line-height: 1.65;
+    overflow-wrap: normal;
+}
+
+.docsText table {
+    width: 100%;
+    margin: 0 0 24px;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.docsText th,
+.docsText td {
+    padding: 12px 20px 12px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+.docsText th {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.docsText td:first-child {
+    min-width: 130px;
+}
+
 @media (max-width: 1080px) {
     :root {
         --columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -731,6 +944,19 @@ footer {
 
     .files {
         grid-template-columns: 1fr;
+    }
+
+    .docsBody {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .docsContents {
+        position: static;
+    }
+
+    .docsText table {
+        display: block;
+        overflow-x: auto;
     }
 }
 

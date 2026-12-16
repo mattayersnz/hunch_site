@@ -1,0 +1,256 @@
+# Making a map for a Hunch note
+
+Instructions for an AI agent, or a person, writing an HTML page that Hunch can open.
+
+Hunch is a Markdown notes app for Mac and iPhone. A note can have a **map**: one HTML page, made for that one note, that shows its words in a shape you can see and change. The Markdown file holds the data. The map reads it, and writes back to it.
+
+Maps need Hunch 19.4.0 or later.
+
+## The short version
+
+1. Read the note first, and ask what the person wants to see or do if they haven’t said.
+2. Write one self-contained HTML file. No network, no external files.
+3. Save it as `.hunch/html/<note name>.html` in the same folder as the note.
+4. Get the note’s text from `hunch.read()` when the page runs. Never copy the note into the HTML.
+5. Save with `hunch.write(newText, original)`, changing only the lines you mean to change.
+6. Tell the person how to open it: open the note in Hunch, press the switch beside the menu (⌘E on Mac), then choose Allow.
+
+## Where to save it
+
+A collection is a flat folder of `.md` files. Its maps live in a hidden folder inside it.
+
+```text
+Notes/
+  Studio move.md
+  .hunch/
+    html/
+      Studio move.html
+```
+
+- Match the note’s filename exactly, including spaces and capitals. Only the extension changes.
+- Create `.hunch/html/` if it isn’t there.
+- One note has one map. If a map already exists, change it only when the person asks, and keep a copy of the old one.
+- Use a regular file. Hunch won’t follow a symbolic link.
+- If the note is renamed, rename its map to match.
+- Leave everything else in `.hunch/` alone.
+
+If you can’t write files, give the person the whole HTML document and tell them this path.
+
+## What a map can do
+
+- Show the note as a board, a timeline, a chart, a drawing, a form, or anything else HTML, CSS, SVG, canvas and JavaScript can draw.
+- Let the person drag, tick, type, sort and filter.
+- Save what they change into the note, as ordinary Markdown.
+- Update itself when the note changes.
+
+## What a map can’t do
+
+Hunch runs the page offline in a sandbox.
+
+| Not available | Do this instead |
+| --- | --- |
+| Network requests, CDNs, web fonts, remote images | Put all CSS and JavaScript inline. Use system fonts. Embed images as `data:` URLs or draw them with SVG. |
+| `localStorage`, cookies, IndexedDB | Keep anything worth keeping in the note. |
+| `alert`, `confirm`, `prompt`, new windows | Show messages and questions in the page. |
+| Links to other pages, iframes, submitting a form to a URL | Stay on one page. `#anchors` work, and so does a form handled with `preventDefault()`. |
+| Other notes, files or folders | Work with the paired note only. |
+
+## The API
+
+Hunch adds `window.hunch` before your first script runs. It isn’t there in an ordinary browser, so check for it.
+
+| Call | What it does |
+| --- | --- |
+| `await hunch.read()` | Returns the whole note as a string. The first call asks the person for permission. |
+| `await hunch.write(text, original)` | Replaces the whole note, only if it still matches `original` exactly. Returns the saved text. |
+| `await hunch.lines(text)` | Reads Markdown the way Hunch does and returns one row per line. Changes nothing. Call `read()` first. |
+| `await hunch.append(text)` | Adds text to the end of the note. Include your own line breaks. |
+| `await hunch.prepend(text)` | Adds text at the very start, above the title. You rarely want this. |
+| `await hunch.replace(before, after)` | Replaces the first exact match of `before`. Fails if there isn’t one. |
+| `hunch.onChange(fn)` | Calls `fn(text)` each time the note changes, including after your own saves. Returns a function that stops it. Not async. |
+
+`original` is optional in `write`. Without it, Hunch compares against the last text you read or saved. Pass it whenever time may have passed since you read the note.
+
+Wait for each call to finish before starting the next.
+
+### Rows from `hunch.lines`
+
+| Field | Meaning |
+| --- | --- |
+| `index` | The line’s position, starting at 0. Matches `text.split("\n")`. |
+| `raw` | The line exactly as written. |
+| `text` | The line’s words, without its marks. |
+| `kind` | `title`, `section`, `label`, `bullet`, `ordered`, `task`, `dialogue`, `comment`, `property`, `prose`, `blank`, `rule`, `fence` or `code`. |
+| `section` | The heading the line sits under, or an empty string. |
+| `done` | Tasks only. `true` or `false`. |
+| `toggled` | Tasks only. The line with its tick switched, ready to write back. |
+
+Use `lines` rather than your own patterns. People can change how Hunch spells a task, a bullet or a comment, and `lines` follows their settings.
+
+### When a call fails
+
+Every call can reject. Catch it and tell the person in the page.
+
+| Message | Meaning | What to do |
+| --- | --- | --- |
+| `denied` | The person didn’t allow access. | Say the map needs permission. They can reopen the note to be asked again. |
+| `conflict` | The note changed since you read it. | Read it again and redraw. Let the person repeat the change. Never save the old text over the new. |
+| `unavailable` | The note isn’t open, or is being saved. | Ask them to try again. |
+| `saveFailed` | The file couldn’t be written. | Say it wasn’t saved. Keep what they typed. |
+
+## How a note is written
+
+These are Hunch’s defaults. A person can change most of them in Settings.
+
+```markdown
+# Studio move
+
+🔥 Next
+[ ] call the landlord
+[x] measure the room
+. a bullet
+.. a nested bullet
+:budget: 400 a week
+this matters today !
+// a comment
+[words in square brackets are another voice]
+See [[Another note]]
+```
+
+- `# Title` on the first line is the note’s filename. Don’t change it.
+- A line that starts with an emoji opens a section.
+- A line in square brackets is dialogue: something the writer heard from another voice. Never reword, merge or invent these.
+- Other agents sign their comments, as in `// Name: text`. Leave those alone.
+
+If you want to store something new, such as a position or a rating, put it at the end of the line it belongs to, in words a person can read and type. Hunch’s own near and far map writes `. a small studio by the river :: near`.
+
+## Rules for a good map
+
+**Keep the note safe**
+
+- Change only the lines the person acted on. Leave every other character as it was.
+- Split on `"\n"` and join with `"\n"`. Some notes have `\r\n` line endings, and this keeps them.
+- Don’t write when the page loads. Write only when the person does something.
+- Put note text on the page with `textContent` or a form field’s `value`. Never use `innerHTML` or `eval` with it.
+
+**Make it work everywhere**
+
+- It runs in WebKit, on Mac and iPhone. Design for a 375px wide screen as well as a desktop window.
+- Support light and dark with `color-scheme: light dark`.
+- Anything you can drag should also work with a tap or the keyboard.
+- Handle an empty note, a long note, and lines you don’t recognise.
+
+**Help the person notice**
+
+Hunch is for forming intuition, the sense you have in your body about a piece of work. The map gives someone something to respond to. It doesn’t decide for them.
+
+- Answer one question with one shape. Which of these pulls me? What am I avoiding? What keeps coming back?
+- Let them move things and see the result straight away.
+- Don’t score, rank or summarise how they feel. Leave the conclusion to them.
+
+## A complete map
+
+This shows the note’s tasks, open and done, and saves each tick. Save it as `.hunch/html/<note name>.html`.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasks</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { max-width: 760px; margin: auto; padding: 24px; font: 16px/1.5 system-ui; }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+h2 { font-size: 14px; }
+label { display: flex; gap: 10px; padding: 12px; margin-bottom: 8px; border: 1px solid GrayText; border-radius: 10px; }
+</style>
+</head>
+<body>
+<h1>Tasks</h1>
+<p id="status" role="status"></p>
+<p id="empty" hidden>Add a task to the note, such as “[ ] call Sam”.</p>
+<main>
+  <section><h2>Open</h2><div id="open"></div></section>
+  <section><h2>Done</h2><div id="done"></div></section>
+</main>
+<script>
+const statusLine = document.getElementById("status");
+const say = text => { statusLine.textContent = text; };
+let drawing = 0;
+
+async function render(text) {
+  const turn = ++drawing;
+  const rows = await hunch.lines(text);
+  if (turn !== drawing) return; // A newer change arrived first.
+  const tasks = rows.filter(row => row.kind === "task");
+  document.querySelector("h1").textContent = rows.find(row => row.kind === "title")?.text || "Tasks";
+  for (const done of [false, true]) {
+    const items = tasks.filter(row => row.done === done).map(row => taskRow(row, text));
+    document.getElementById(done ? "done" : "open").replaceChildren(...items);
+  }
+  document.getElementById("empty").hidden = tasks.length > 0;
+}
+
+function taskRow(row, original) {
+  const label = document.createElement("label");
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.checked = row.done;
+  box.onchange = async () => {
+    box.disabled = true;
+    const lines = original.split("\n");
+    lines[row.index] = row.toggled;
+    try {
+      await render(await hunch.write(lines.join("\n"), original));
+      say("");
+    } catch (error) {
+      say("Not saved. " + problem(error));
+      try { await render(await hunch.read()); } catch { box.disabled = false; }
+    }
+  };
+  label.append(box, row.text);
+  return label;
+}
+
+function problem(error) {
+  const message = String(error?.message ?? error);
+  if (message.includes("conflict")) return "The note changed. Here is the latest.";
+  if (message.includes("denied")) return "This map needs permission to read the note.";
+  return message;
+}
+
+async function start() {
+  if (!window.hunch) return say("Open this map in Hunch.");
+  try {
+    await render(await hunch.read());
+    hunch.onChange(text => render(text).catch(error => say(problem(error))));
+  } catch (error) {
+    say(problem(error));
+  }
+}
+start();
+</script>
+</body>
+</html>
+```
+
+For a map with dragging and keyboard control, see [studio.html](https://hunch.tech/maps/studio.html) and its note, [studio.md](https://hunch.tech/maps/studio.md).
+
+## Before you finish
+
+- The file is in `.hunch/html/` and its name matches the note.
+- It contains no `http://` or `https://` resources.
+- It works when the note is empty, and when permission is refused.
+- Making a change and then looking at the Markdown shows only that line changed.
+- Editing the Markdown and going back to the map shows the new words.
+
+Then tell the person:
+
+1. Open the note in Hunch and press the switch beside the menu, or ⌘E on Mac.
+2. Hunch asks whether this page may read and edit the note. Look at the page first if you don’t trust where it came from.
+3. Hunch remembers the answer for this note and this exact page. If the HTML changes, it asks again.
+
+A full reference for the person’s own version of Hunch is in `.hunch/README.md`, in the same folder as their notes. If it disagrees with this page, follow that file.

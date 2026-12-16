@@ -27,6 +27,9 @@ Say only what the app does. It runs on Mac and iPhone. Command-line agents are M
 - `site/public/maps/studio.{md,html}` are a real Hunch note and map, offered for download. The
   map must stay one offline file using only the documented API, and must change only the line
   being moved. `npm test` checks that.
+- `site/public/docs.md` is the docs for agents making maps. `site/app/docs` renders it, so
+  https://hunch.tech/docs and `/docs.md` are the same words. Keep it in step with “HTML maps”
+  in `hunch/Resources/config-README.md` in the Hunch repo. `npm test` checks its example.
 - The frame is `sandbox="allow-scripts"` with a no-network policy, as in the app. Keep both.
 
 Needs Node 22.18+. Vercel's Root Directory is `site`. There are no environment variables.
