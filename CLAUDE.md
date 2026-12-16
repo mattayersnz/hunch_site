@@ -33,6 +33,7 @@ Say only what the app does. It runs on Mac and iPhone. Command-line agents are M
 - `site/content/privacy.md` and `support.md` are https://hunch.tech/privacy and `/support`. The
   App Store listing and the app's Settings link to them. When the app changes what it stores,
   who an agent can send notes to or how it asks, change the privacy page and its date too.
+  Contact is `contact-form.tsx`, sent through Formspree: no email address goes on the site.
 - The frame is `sandbox="allow-scripts"` with a no-network policy, as in the app. Keep both.
 
 Needs Node 22.18+. Vercel's Root Directory is `site`. There are no environment variables.
