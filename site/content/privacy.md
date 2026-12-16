@@ -59,10 +59,6 @@ A map is a page that belongs to one note. It runs offline and can't send anythin
 - **The search index and preferences:** delete the app.
 - **Anything an AI company keeps:** use your account with that company, or contact them.
 
-## If you used a hunch.tech account
-
-Some earlier versions let you sign in to hunch.tech with your email address and publish from your notes. That service closed in December 2026, and Hunch no longer has accounts. To ask about your information from that service, or have it deleted, email [matt@hunch.tech](mailto:matt@hunch.tech).
-
 ## This website and email
 
 This website has no analytics, advertising or tracking cookies. It's hosted by Vercel, which handles ordinary technical information, such as your IP address, to deliver the pages.
