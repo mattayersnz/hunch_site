@@ -103,6 +103,10 @@ h3 {
     line-height: 1.52;
 }
 
+.heroIntro + .heroIntro {
+    margin-top: 1em;
+}
+
 .heroLinks {
     display: flex;
     align-items: center;

@@ -40,9 +40,13 @@ export default function Home() {
                     <p className="eyebrow">Hunch</p>
                     <h1 id="hero-title">Creative work depends on what you can feel.</h1>
                     <p className="heroIntro">
-                        Hunch is a notes app that helps you notice what you feel about your
-                        work. Write an idea down, open it as a page you can move around, and
-                        see how you respond.
+                        Much of that feeling is beyond words, so Hunch is a notes app that isn’t
+                        limited to text.
+                    </p>
+                    <p className="heroIntro">
+                        Start with a note. Then connect it to an HTML page, where you can
+                        visualise the idea any way you like, move things around, and notice how
+                        you respond as it takes shape.
                     </p>
                     <nav className="heroLinks" aria-label="On this page">
                         <a className="textLink textLinkDown" href="#idea">The idea</a>
