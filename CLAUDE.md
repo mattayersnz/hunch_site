@@ -11,14 +11,19 @@ and `.html`) are not that sense, and the page says so. They prompt it: you see a
 words or in a shape you can move, and notice how you respond. An agent can make a map; it has
 no body, so the sensing stays the person's.
 
-**The first thing to understand is the pair**: one note is two files with the same name, a
-`.md` and an `.html`, shown in one Hunch window with a switch between them, and changing one
-changes the other. Until 18 December 2026 the headline was about feeling, and the pair was
-left to the text under it. Show it working before explaining it.
+**Feeling is the headline, and it runs through every part.** “Creative work depends on what you
+can feel” is the core idea. The HTML page is how Hunch helps: it extends a note into something
+you can see and move, so you can notice what you feel. Matt asked for both on 18 December 2026,
+after a version that led with the feature instead. So never lead with the feature alone, and
+never let the feeling hide how it works: one note, two files with the same name, one window
+with a switch, and a change in one shows in the other.
 
-**Keep it short.** The page is five parts: the headline over a working Hunch window, the two
-files side by side changing each other, how to get a page in three steps, six things a page can
-be, and where the files live. Each idea is said once. Detail belongs in the docs.
+**Keep it short.** The page is five parts: the headline beside a working Hunch window, the two
+files changing each other, how to get a page in three steps, six things a page can be, and where
+the files live. Each idea is said once. Detail belongs in the docs.
+
+**Words on the left, the live thing on the right.** Headings are left-aligned, with a hairline
+between sections. A centred version was tried and turned down the same day.
 
 **Say “HTML page”, not “map”.** The app and the docs call it a map, and on this page that was
 too abstract: say it is an HTML file, that it can be made into anything, and that it is linked to

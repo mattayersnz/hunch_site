@@ -83,7 +83,7 @@ const examples: PageExample[] = [
     },
     {
         title: "A chart",
-        body: "See how much of each week’s money a place would take.",
+        body: "See what each place would cost, and notice which one worries you.",
         figure: (
             <div className="figureSizes">
                 <p><span>office</span><i style={{ width: "100%" }}>$140</i></p>
@@ -94,7 +94,7 @@ const examples: PageExample[] = [
     },
     {
         title: "A route",
-        body: "See the walk you’d make every morning.",
+        body: "Picture the walk you’d make every morning.",
         figure: (
             <div className="figureRoute">
                 <p style={{ left: "0%" }}><b>home</b><span className="figurePlace">0 min</span></p>

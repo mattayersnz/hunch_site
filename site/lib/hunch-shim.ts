@@ -46,7 +46,7 @@ const shim = `(() => {
 
 // The corners Hunch's own buttons cover, as `HeaderLayout` gives them on Mac and on iPhone.
 const cornerStyle = `<style>:root{--hunch-top:56px;--hunch-left:86px;--hunch-right:104px}
-@media(max-width:560px){:root{--hunch-top:60px;--hunch-left:0px;--hunch-right:124px}}</style>`;
+@media(max-width:440px){:root{--hunch-top:60px;--hunch-left:0px;--hunch-right:124px}}</style>`;
 
 /**
  * The map's own bytes, with the API and the app's no-network policy put in front. With

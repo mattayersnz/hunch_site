@@ -9,7 +9,7 @@ type Side = "note" | "page";
 
 const hints: Record<Side, string> = {
     note: "The note, in plain Markdown. You can type in it.",
-    page: "The same note’s HTML page. Drag one nearer or further away, then look at the note.",
+    page: "The same note’s HTML page. Drag each one to where it feels, then look at the note.",
 };
 
 /** A working Hunch window. It opens on the note and turns to the page once, by itself. */
@@ -61,8 +61,8 @@ export function HunchWindow({ pair }: { pair: NotePair }) {
                     <button type="button" aria-pressed={side === "note"} onClick={() => show("note")}>.md</button>
                     <button type="button" aria-pressed={side === "page"} onClick={() => show("page")}>.html</button>
                 </div>
-                <p>{hints[side]}</p>
                 <button type="button" className="resetButton" hidden={!note.changed} onClick={() => note.update(note.original)}>Put it back</button>
+                <p>{hints[side]}</p>
             </div>
         </div>
     );

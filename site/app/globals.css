@@ -31,7 +31,7 @@ body {
 }
 
 main {
-    width: min(1160px, calc(100% - clamp(32px, 6vw, 96px)));
+    width: min(1320px, calc(100% - clamp(32px, 6vw, 96px)));
     margin: 0 auto;
 }
 
@@ -74,55 +74,24 @@ h3 {
 }
 
 .hero {
-    padding: clamp(40px, 5vw, 68px) 0 clamp(72px, 9vw, 128px);
-    text-align: center;
-}
-
-.hero h1 {
-    max-width: 900px;
-    margin: 0 auto 22px;
-    font-size: clamp(2.5rem, 6vw, 5rem);
-    font-weight: 600;
-    line-height: 1.02;
-    letter-spacing: -.04em;
-}
-
-.appName {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(480px, .95fr);
     align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 22px;
-    color: var(--text);
-    font-size: 1.15rem;
-    font-weight: 570;
-    line-height: 1;
-    letter-spacing: -.02em;
+    gap: clamp(48px, 5vw, 76px);
+    padding: clamp(64px, 7vw, 92px) 0 clamp(72px, 8vw, 104px);
 }
 
-.appName img {
-    border: 1px solid #3a3a37;
-    border-radius: 7px;
-}
-
-.heroIntro,
-.lead {
+.heroIntro {
     max-width: 650px;
     margin-bottom: 0;
     color: #c1c0bb;
-    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-size: clamp(1.15rem, 1.8vw, 1.35rem);
     line-height: 1.52;
-}
-
-.lead {
-    margin: 0 auto;
-    font-size: clamp(1.1rem, 1.7vw, 1.35rem);
-    text-wrap: balance;
 }
 
 .appStoreLink {
     display: inline-flex;
-    margin-top: 26px;
+    margin-top: 32px;
     opacity: .76;
     transition: opacity 160ms ease;
 }
@@ -189,20 +158,17 @@ button {
 
 /* The window. Its corners, sizes and icons are the app's, so this is what Hunch looks like. */
 .windowDemo {
-    margin-top: clamp(40px, 5vw, 60px);
+    min-width: 0;
 }
 
 .window {
     position: relative;
     container-type: inline-size;
     overflow: hidden;
-    max-width: 1040px;
-    height: 600px;
-    margin: 0 auto;
+    height: 560px;
     border: 1px solid #353532;
     border-radius: var(--radius);
     background: #101010;
-    text-align: left;
 }
 
 /* Both sides stay loaded, so turning over never moves the page or loses a place. The hidden
@@ -288,18 +254,17 @@ button {
 
 .window .noteText {
     min-height: 100%;
-    padding: 84px clamp(24px, 9cqi, 96px) 40px;
+    padding: 84px clamp(24px, 7cqi, 96px) 40px;
 }
 
 .window .noteTitle {
-    font-size: clamp(26px, 4.4cqi, 42px);
+    font-size: clamp(26px, 5.2cqi, 42px);
 }
 
 .noteText {
     display: flex;
     flex-direction: column;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    text-align: left;
 }
 
 .noteTitle {
@@ -363,17 +328,18 @@ button {
 }
 
 .windowFiles {
-    display: grid;
-    justify-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: 12px;
-    margin-top: 24px;
+    margin-top: 16px;
 }
 
 .windowFiles p {
-    min-height: 1.65em;
+    width: 100%;
     margin: 0;
-    font-size: 15px;
-    text-wrap: balance;
+    font-size: 14px;
 }
 
 /* One name, and a choice of which of its two files to look at. */
@@ -436,32 +402,25 @@ button {
 }
 
 .section {
-    padding: clamp(64px, 8vw, 112px) 0;
+    padding: clamp(56px, 6vw, 80px) 0;
+    border-top: 1px solid var(--line);
 }
 
 .section h2 {
     margin-bottom: 0;
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    font-weight: 600;
-    line-height: 1.06;
-    letter-spacing: -.04em;
+    font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+    line-height: 1.12;
 }
 
-.sectionHead {
-    max-width: 760px;
-    margin: 0 auto clamp(40px, 5vw, 60px);
-    text-align: center;
-}
-
-.sectionHead p {
-    max-width: 640px;
-    margin: 20px auto 0;
+.sectionText {
+    max-width: 680px;
+    margin: 20px 0 0;
     font-size: 1.15rem;
-    text-wrap: balance;
 }
 
 .linked {
     display: grid;
+    margin-top: 40px;
     grid-template-columns: 1fr 1fr;
     overflow: hidden;
     border: 1px solid var(--line);
@@ -845,14 +804,19 @@ button {
     font: 500 12px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+/* As at the top: the words on the left, the thing itself on the right. */
 .files {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(48px, 7vw, 104px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+    align-items: center;
+    gap: clamp(48px, 5vw, 76px);
 }
 
 .folder {
-    margin-top: 36px;
+    padding: clamp(24px, 4vw, 48px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #101010;
     color: var(--muted);
     font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -877,7 +841,7 @@ button {
 }
 
 .facts {
-    margin: 0;
+    margin: 36px 0 0;
 }
 
 .facts div {
@@ -1128,14 +1092,42 @@ footer a:focus-visible {
     min-width: 130px;
 }
 
+@media (max-width: 1080px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 56px;
+        padding-top: 80px;
+    }
+}
+
+/* A window this narrow is an iPhone's: no window buttons, and larger targets. */
+@container (max-width: 440px) {
+    .windowButtons {
+        display: none;
+    }
+
+    .windowCorner {
+        top: 8px;
+        right: 16px;
+    }
+
+    .windowCorner button,
+    .windowCorner span {
+        width: 44px;
+        height: 44px;
+    }
+
+    .windowCorner .hunchIcon {
+        width: 17px;
+    }
+}
+
 @media (max-width: 760px) {
     .steps,
     .pages {
         grid-template-columns: minmax(0, 1fr);
         gap: 48px;
         max-width: 480px;
-        margin-right: auto;
-        margin-left: auto;
     }
 
     .linked,
@@ -1181,53 +1173,40 @@ footer a:focus-visible {
         font-size: 1.08rem;
     }
 
-    /* As on an iPhone: no window buttons, larger targets, and text a tap won't zoom. */
-    .window {
-        height: 560px;
-    }
-
-    .windowButtons {
-        display: none;
-    }
-
-    .windowCorner {
-        top: 8px;
-        right: 16px;
-    }
-
-    .windowCorner button,
-    .windowCorner span {
-        width: 44px;
-        height: 44px;
-    }
-
-    .hunchIcon {
-        width: 17px;
-    }
-
+    /* Text a tap won’t zoom. */
     .noteBody {
         font-size: 16px;
         line-height: 1.6;
     }
 
+    .hero {
+        gap: 48px;
+        padding: 56px 0 64px;
+    }
+
     .fileChoice {
         flex-wrap: wrap;
-        justify-content: center;
+        width: 100%;
         padding: 14px 8px 8px;
+    }
+
+    .windowFiles .resetButton {
+        order: 1;
+    }
+
+    .folder {
+        padding: 18px 16px;
+        font-size: 12px;
     }
 
     .fileName {
         width: 100%;
-        margin: 0 0 8px;
+        margin: 0 0 8px 8px;
     }
 
     .fileChoice button {
         flex: 1;
         min-height: 44px;
-    }
-
-    .windowFiles p {
-        min-height: 3.3em;
     }
 
     .linkedSide .noteText,
