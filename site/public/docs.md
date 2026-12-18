@@ -13,7 +13,8 @@ Maps need Hunch 19.4.0 or later.
 3. Save it as `.hunch/html/<note name>.html` in the same folder as the note.
 4. Get the note’s text from `hunch.read()` when the page runs. Never copy the note into the HTML.
 5. Save with `hunch.write(newText, original)`, changing only the lines you mean to change.
-6. Tell the person how to open it: open the note in Hunch, press the switch beside the menu (⌘E on Mac), then choose Allow.
+6. The page fills the window, with buttons over its top corners. [Keep those clear](#filling-the-window).
+7. Tell the person how to open it: open the note in Hunch, press the switch beside the menu (⌘E on Mac), then choose Allow.
 
 ## Where to save it
 
@@ -54,6 +55,47 @@ Hunch runs the page offline in a sandbox.
 | `alert`, `confirm`, `prompt`, new windows | Show messages and questions in the page. |
 | Links to other pages, iframes, submitting a form to a URL | Stay on one page. `#anchors` work, and so does a form handled with `preventDefault()`. |
 | Other notes, files or folders | Work with the paired note only. |
+
+## Filling the window
+
+A map fills the whole window, up to its top edge. Buttons sit over its top corners and stay there while the page scrolls:
+
+- **Top right:** Hunch’s switch, which returns to the note, and its menu.
+- **Top left, on Mac:** the close, minimise and zoom buttons (the traffic lights). iPhone and iPad have nothing there.
+
+Hunch sets three CSS lengths on the root element before the page loads. Use them instead of fixed numbers, which differ between devices.
+
+| Property | What it measures | Mac | iOS |
+| --- | --- | --- | --- |
+| `--hunch-top` | Height of both corners | `56px` | `60px` |
+| `--hunch-left` | Width of the top left corner | `86px` | `0px` |
+| `--hunch-right` | Width of the top right corner | `104px` | `124px` |
+
+Always give a `0px` fallback. In Hunch 19.5.2 and earlier the page starts below the buttons and these lengths aren’t set.
+
+Let backgrounds, canvases and pictures run right to the top. Keep text and controls clear in one of two ways.
+
+**Start below the corners.** This suits most pages, and a sidebar down the left.
+
+```css
+body { padding-top: max(24px, var(--hunch-top, 0px)); }
+```
+
+**Put a header between them**, so it reads as the window’s toolbar. At 64px tall with centred items, it lines up with the buttons on Mac. On a phone, leave room for only a short title and put tabs on a second row.
+
+```css
+header {
+  display: flex; align-items: center; box-sizing: border-box; height: 64px;
+  padding-left: max(20px, var(--hunch-left, 0px));
+  padding-right: max(20px, var(--hunch-right, 0px));
+}
+```
+
+- Check everything that can reach a top corner, including sticky headers, drawers, full-height dialogs and their close buttons.
+- On a map or canvas that pans, keep the starting view’s labels and pins out of the corners.
+- Don’t draw your own window buttons, menu or switch back to the note, and don’t add an empty band across the top to hold Hunch’s.
+- On Mac, dragging empty space in the top 40px moves the window. Start panning and drag handles lower than that. Links, buttons, form fields and labels there still work. Anything else clickable needs `role="button"` or `cursor: pointer`.
+- On iPhone and iPad the page starts below the status bar and scrolls under it. Give `html` a background colour so that strip matches.
 
 ## The API
 
@@ -162,7 +204,7 @@ This shows the note’s tasks, open and done, and saves each tick. Save it as `.
 <style>
 :root { color-scheme: light dark; }
 * { box-sizing: border-box; }
-body { max-width: 760px; margin: auto; padding: 24px; font: 16px/1.5 system-ui; }
+body { max-width: 760px; margin: auto; padding: 24px; padding-top: max(24px, var(--hunch-top, 0px)); font: 16px/1.5 system-ui; }
 main { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
 h2 { font-size: 14px; }
 label { display: flex; gap: 10px; padding: 12px; margin-bottom: 8px; border: 1px solid GrayText; border-radius: 10px; }
@@ -243,6 +285,7 @@ For a map with dragging and keyboard control, see [studio.html](https://hunch.te
 
 - The file is in `.hunch/html/` and its name matches the note.
 - It contains no `http://` or `https://` resources.
+- Nothing sits under the buttons in the top corners, at desktop and phone widths, with any drawer or dialog open.
 - It works when the note is empty, and when permission is refused.
 - Making a change and then looking at the Markdown shows only that line changed.
 - Editing the Markdown and going back to the map shows the new words.

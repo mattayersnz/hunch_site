@@ -11,7 +11,7 @@ html, body { height: 100%; margin: 0; }
 body { display: flex; flex-direction: column; background: var(--page); color: var(--text);
   font: 14px/1.35 ui-sans-serif, system-ui, -apple-system, sans-serif; overflow: hidden; }
 header, #field { width: calc(100% - 28px); max-width: 960px; margin: 0 auto; }
-header { padding: 16px 6px 12px; }
+header { padding: max(16px, var(--hunch-top, 0px)) 6px 12px; }
 h1 { margin: 0; font-size: 17px; font-weight: 570; letter-spacing: -.02em; }
 #status { min-height: 1.4em; margin: 4px 0 0; color: var(--quiet); font-size: 12px; }
 #field { position: relative; flex: 1; min-height: 300px; margin-bottom: 14px; touch-action: none; }
