@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
 
-// Each use shows a note's own lines, then the map of those lines. The shapes are ones
-// Hunch makes: near and far, a board and a log. Keep the words in step between the two.
+// A situation, the map that helps, and the request that makes it. The shapes are ones Hunch
+// makes: near and far, a board and a log.
 
 interface Use {
     title: string;
     body: string;
-    lines: string[];
     map: ReactNode;
     ask: string;
 }
@@ -14,8 +13,7 @@ interface Use {
 const uses: Use[] = [
     {
         title: "You can’t choose",
-        body: "Put each option as near or far as it feels. If you want to pull one closer, you’ve learned something the list couldn’t tell you.",
-        lines: [". quiet wordmark :: near", ". hand-drawn bird :: middle", ". bold initials :: far"],
+        body: "Put each option as near or far as it feels.",
         map: (
             <div className="figureNear">
                 <span className="figurePlace">Far</span>
@@ -34,8 +32,7 @@ const uses: Use[] = [
     },
     {
         title: "There’s too much in your head",
-        body: "See the whole project at once. Notice which task you’re drawn to, and which one you keep avoiding.",
-        lines: ["[x] sketch the home page", "[ ] choose the typeface", "[ ] ask Sam for photos"],
+        body: "See the whole project at once, and notice what you keep avoiding.",
         map: (
             <div className="figureBoard">
                 <div>
@@ -53,8 +50,7 @@ const uses: Use[] = [
     },
     {
         title: "Something feels off",
-        body: "Add a line each time you look at the work. Read them back, and you can see what has bothered you all along.",
-        lines: ["Mon · the top feels crowded", "Wed · better, still crowded", "Fri · took the photo out. calm"],
+        body: "Say how it feels each time you look, then read it back.",
         map: (
             <div className="figureLog">
                 <div className="figureEntry">
@@ -75,20 +71,10 @@ export function Uses() {
         <ul className="uses">
             {uses.map((use) => (
                 <li key={use.title}>
-                    <div className="useCopy">
-                        <h3>{use.title}</h3>
-                        <p>{use.body}</p>
-                    </div>
-                    <div className="useFiles">
-                        <span className="fileLabel">.md</span>
-                        <pre>{use.lines.join("\n")}</pre>
-                        <span className="fileLabel">.html</span>
-                        <div className="figure" aria-hidden="true">{use.map}</div>
-                    </div>
-                    <p className="useAsk">
-                        <span>Ask for it</span>
-                        <code>{use.ask}</code>
-                    </p>
+                    <div className="figure" aria-hidden="true">{use.map}</div>
+                    <h3>{use.title}</h3>
+                    <p>{use.body}</p>
+                    <code>{use.ask}</code>
                 </li>
             ))}
         </ul>

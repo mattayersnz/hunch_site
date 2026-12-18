@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata = {
     title: "Hunch: form your intuition",
-    description: "Creative work depends on what you can feel. Much of that is beyond words, so Hunch connects your Markdown notes to HTML pages that can show an idea any way you like.",
+    description: "A notes app for Mac and iPhone. Write an idea down, then turn the note into a map you can see, move around and respond to.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

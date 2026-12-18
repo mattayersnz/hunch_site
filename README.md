@@ -12,4 +12,4 @@ npm run build
 ```
 
 The demo's note and map are `site/public/maps/studio.md` and `studio.html`. They are the
-files the page runs and the files it offers for download.
+files the page runs, and the docs link to them.

@@ -8,9 +8,13 @@ then record the new commit in the Hunch repo.
 
 Intuition, a sense felt in the body, is key to the creative process. Notes and maps (`.md`
 and `.html`) are not that sense, and the page says so. They prompt it: you see an idea in
-words or in a shape you can move, and notice how you respond. The page says what intuition
-is first, then shows how a note and its map prompt it. An agent can make a map; it has no
-body, so the sensing stays the person's.
+words or in a shape you can move, and notice how you respond. An agent can make a map; it has
+no body, so the sensing stays the person's.
+
+**Keep it short.** The page is four parts: the headline beside a live map, how it works in
+three steps, when it helps, and what the app is. Each idea is said once. It was about 900 words
+in six sections, with the note and its map explained four ways, until 18 December 2026. Detail
+belongs in the docs.
 
 Say only what the app does. It runs on Mac and iPhone. Command-line agents are Mac only.
 
@@ -19,16 +23,16 @@ Say only what the app does. It runs on Mac and iPhone. Command-line agents are M
 - `site/app/page.tsx` is the page. `globals.css` holds the whole look: near-black, one yellow,
   system sans for reading and monospace for labels. Squared shapes with rounded
   corners (`--radius`, `--radius-control`), hairlines, no shadows, no circles or arcs.
-- `site/app/shapes.tsx` is the figure in “Why maps”: one note and four maps of it, each showing
-  what a line of text can't. The figures use the note's own numbers, to scale.
-- `site/app/uses.tsx` is “When it helps”: a situation, the note's lines, the map of them and
-  the `/map` request. Show only maps Hunch can make.
-- `site/app/note-map-demo.tsx` is the demo. `site/lib/hunch-shim.ts` gives the map the same
+- `site/app/uses.tsx` is “When it helps”: a situation, a picture of its map and the `/map`
+  request. Show only maps Hunch can make.
+- `site/app/note-map-demo.tsx` is the demo. It opens on the map, with the note’s
+  lines under it. The frame mounts after the page is listening, because the map asks for the note
+  as it loads. `site/lib/hunch-shim.ts` gives the map the same
   `window.hunch` the app does (`HTMLMapBridge.swift` there), so keep names and the `conflict`
   rule in step with it. Only `read`, `write` and `onChange` exist here.
-- `site/public/maps/studio.{md,html}` are a real Hunch note and map, offered for download. The
-  map must stay one offline file using only the documented API, and must change only the line
-  being moved. `npm test` checks that.
+- `site/public/maps/studio.{md,html}` are a real Hunch note and map, linked from the docs. The map
+  must stay one offline file using only the documented API, and must change only the line being
+  moved. `npm test` checks that.
 - `site/public/docs.md` is the docs for agents making maps. `site/app/docs` renders it, so
   https://hunch.tech/docs and `/docs.md` are the same words. Keep it in step with “HTML maps”
   in `hunch/Resources/config-README.md` in the Hunch repo. `npm test` checks its example.

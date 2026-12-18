@@ -1,4 +1,4 @@
-// The demo offers its map for download, so it has to be a map Hunch will run: one offline
+// The docs link to the demo's map as an example, so it has to be a map Hunch will run: one offline
 // file that uses only the documented API and leaves the rest of the note alone.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
