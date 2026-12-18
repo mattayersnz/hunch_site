@@ -26,10 +26,13 @@ export default function Home() {
                     <p className="eyebrow">Hunch</p>
                     <h1 id="hero-title">Creative work depends on what you can feel.</h1>
                     <p className="heroIntro">
-                        Hunch is a notes app for Mac and iPhone. Any note can have its own HTML page,
-                        which turns your words into something you can see and move, so you can notice
-                        what you feel about them. The two files are linked. Change one, and the other
-                        changes.
+                        But an idea can be hard to feel from words alone. So in Hunch, any note can
+                        have its own HTML page, where you can see the idea, move it around and notice
+                        how you respond.
+                    </p>
+                    <p className="heroDetail">
+                        Hunch is a notes app for Mac and iPhone. A note and its page are linked, so
+                        changing one changes the other.
                     </p>
                     <a className="appStoreLink" href={appStoreUrl} aria-label="Download Hunch on the App Store">
                         <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
@@ -41,9 +44,9 @@ export default function Home() {
             <section className="section" aria-labelledby="linked-title">
                 <h2 id="linked-title">Move it until it feels right</h2>
                 <p className="sectionText">
-                    It’s hard to feel a week from a list of numbers. On this note’s HTML page, every
-                    hour is a square. Drag a row, and the number in the Markdown changes. Type a new
-                    number, and the squares change.
+                    In the Markdown, this week is a list of numbers. On its HTML page, every hour is
+                    a square. Drag a row, and the number changes. Type a new number, and the squares
+                    change.
                 </p>
                 <LinkedDemo pair={week} />
             </section>

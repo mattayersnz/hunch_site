@@ -16,7 +16,8 @@ can feel” is the core idea. The HTML page is how Hunch helps: it extends a not
 you can see and move, so you can notice what you feel. Matt asked for both on 18 December 2026,
 after a version that led with the feature instead. So never lead with the feature alone, and
 never let the feeling hide how it works: one note, two files with the same name, one window
-with a switch, and a change in one shows in the other.
+with a switch, and a change in one shows in the other. The header has to join the two: an idea
+can be hard to feel from words alone, so a note can have its own HTML page.
 
 **Keep it short.** The page is five parts: the headline beside a working Hunch window, the two
 files changing each other, how to get a page in three steps, six things a page can be, and where
