@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { CopyDocsLink } from "./copy-docs-link";
 import { NoteMapDemo } from "./note-map-demo";
+import { Shapes } from "./shapes";
 import { Uses } from "./uses";
 
 const appStoreUrl = "https://apps.apple.com/nz/app/hunch/id6737346341";
@@ -25,7 +26,7 @@ const files = [
         title: "For seeing it and moving it",
         body: "A map is a page made for that one note, in whatever shape helps you see it.",
         points: [
-            "Lay options out side by side, instead of one under another.",
+            "See what a line of text can’t show, like a distance, a size or a place.",
             "Drag, tick or type on the map, and the change is saved in the note.",
             "Ask for a different shape when this one stops helping.",
         ],
@@ -50,7 +51,7 @@ export default function Home() {
                     </p>
                     <nav className="heroLinks" aria-label="On this page">
                         <a className="textLink textLinkDown" href="#idea">The idea</a>
-                        <a className="textLink textLinkDown" href="#files">Notes and maps</a>
+                        <a className="textLink textLinkDown" href="#files">Why maps</a>
                         <a className="textLink textLinkDown" href="#uses">When it helps</a>
                         <a className="textLink textLinkDown" href="#app">The Hunch app</a>
                     </nav>
@@ -77,15 +78,20 @@ export default function Home() {
             <section className="split" id="files" aria-labelledby="files-title">
                 <div className="splitColumns">
                     <div>
-                        <p className="eyebrow">Notes and maps</p>
-                        <h2 id="files-title">One idea, two files<br />to respond to.</h2>
+                        <p className="eyebrow">Why maps</p>
+                        <h2 id="files-title">A note gives a hunch words.<br />A map gives it a shape.</h2>
                     </div>
                     <div className="splitBody">
                         <p>
-                            A file can’t feel anything, but it can prompt you to. In Hunch a note
-                            is a Markdown file, and it can have a map, which is an HTML page. They
-                            work on the same words, so moving something on the map changes the
-                            note.
+                            A note is a simple, powerful way to meet your intuition about a
+                            situation, an idea or a decision. You write a line, read it back, and
+                            notice whether it feels true.
+                        </p>
+                        <p>
+                            But a note can only show you words, one line under another. So in
+                            Hunch a note can have a map: an HTML page linked to it, which can look
+                            like anything. Each new way of seeing the idea gives you something new
+                            to respond to.
                         </p>
                     </div>
                 </div>
@@ -101,6 +107,7 @@ export default function Home() {
                         </li>
                     ))}
                 </ul>
+                <Shapes />
             </section>
 
             <section className="split" id="uses" aria-labelledby="uses-title">

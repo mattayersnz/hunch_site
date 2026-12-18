@@ -19,6 +19,8 @@ Say only what the app does. It runs on Mac and iPhone. Command-line agents are M
 - `site/app/page.tsx` is the page. `globals.css` holds the whole look: near-black, one yellow,
   system sans for reading and monospace for labels. Squared shapes with rounded
   corners (`--radius`, `--radius-control`), hairlines, no shadows, no circles or arcs.
+- `site/app/shapes.tsx` is the figure in “Why maps”: one note and four maps of it, each showing
+  what a line of text can't. The figures use the note's own numbers, to scale.
 - `site/app/uses.tsx` is “When it helps”: a situation, the note's lines, the map of them and
   the `/map` request. Show only maps Hunch can make.
 - `site/app/note-map-demo.tsx` is the demo. `site/lib/hunch-shim.ts` gives the map the same
