@@ -95,7 +95,7 @@ header {
 - On a map or canvas that pans, keep the starting view’s labels and pins out of the corners.
 - Don’t draw your own window buttons, menu or switch back to the note, and don’t add an empty band across the top to hold Hunch’s.
 - On Mac, dragging empty space in the top 40px moves the window. Start panning and drag handles lower than that. Links, buttons, form fields and labels there still work. Anything else clickable needs `role="button"` or `cursor: pointer`.
-- On iPhone and iPad the page starts below the status bar and scrolls under it. Give `html` a background colour so that strip matches.
+- On iPhone and iPad the page’s background also runs behind the status bar and the home indicator, while its content starts clear of them. Give `html` a background colour so those strips match. With `viewport-fit=cover` the content runs behind them too, so add `env(safe-area-inset-top)` to `--hunch-top` and keep controls above `env(safe-area-inset-bottom)`.
 
 ## The API
 
