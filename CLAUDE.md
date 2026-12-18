@@ -11,10 +11,14 @@ and `.html`) are not that sense, and the page says so. They prompt it: you see a
 words or in a shape you can move, and notice how you respond. An agent can make a map; it has
 no body, so the sensing stays the person's.
 
-**Keep it short.** The page is four parts: the headline beside a live map, how it works in
-three steps, six things a page can be, and what the app is. Each idea is said once. It was about 900 words
-in six sections, with the note and its map explained four ways, until 18 December 2026. Detail
-belongs in the docs.
+**The first thing to understand is the pair**: one note is two files with the same name, a
+`.md` and an `.html`, shown in one Hunch window with a switch between them, and changing one
+changes the other. Until 18 December 2026 the headline was about feeling, and the pair was
+left to the text under it. Show it working before explaining it.
+
+**Keep it short.** The page is five parts: the headline over a working Hunch window, the two
+files side by side changing each other, how to get a page in three steps, six things a page can
+be, and where the files live. Each idea is said once. Detail belongs in the docs.
 
 **Say “HTML page”, not “map”.** The app and the docs call it a map, and on this page that was
 too abstract: say it is an HTML file, that it can be made into anything, and that it is linked to
@@ -29,14 +33,20 @@ Say only what the app does. It runs on Mac and iPhone. Command-line agents are M
   corners (`--radius`, `--radius-control`), hairlines, no shadows, no circles or arcs.
 - `site/app/pages.tsx` is “The page can be anything”: six pictures as unlike each other as
   possible. Show only pages that would run in Hunch.
-- `site/app/note-map-demo.tsx` is the demo. It opens on the map, with the note’s
-  lines under it. The frame mounts after the page is listening, because the map asks for the note
-  as it loads. `site/lib/hunch-shim.ts` gives the map the same
-  `window.hunch` the app does (`HTMLMapBridge.swift` there), so keep names and the `conflict`
-  rule in step with it. Only `read`, `write` and `onChange` exist here.
-- `site/public/maps/studio.{md,html}` are a real Hunch note and map, linked from the docs. The map
-  must stay one offline file using only the documented API, and must change only the line being
-  moved. `npm test` checks that.
+- `site/app/hunch-window.tsx` is the working window at the top. Its corners, button sizes and
+  pixel icons are the app's own (`HeaderLayout`, `HeaderPixels` and `MenuGlyph` there), so keep
+  them in step. It opens on the note and turns to the page once, by itself, unless someone has
+  touched it or asked for less motion. Hide a side with opacity and `inert`, never
+  `visibility`, which stops the browser drawing the frame.
+- `site/app/linked-demo.tsx` is the side-by-side view, which the app doesn't have: it shows one
+  side at a time. A changed line is lit in both.
+- `site/app/linked-note.ts` joins a note to its page for both demos. The frame mounts after it is
+  listening, because the map asks for the note as it loads. `site/lib/hunch-shim.ts` gives the
+  map the same `window.hunch` the app does (`HTMLMapBridge.swift` there), so keep names and the
+  `conflict` rule in step with it. Only `read`, `write` and `onChange` exist here.
+- `site/public/maps/studio.{md,html}` and `week.{md,html}` are real Hunch notes and maps. The docs
+  link to `studio`. Each map must stay one offline file using only the documented API, and must
+  change only the line being changed. `npm test` checks that.
 - `site/public/docs.md` is the docs for agents making maps. `site/app/docs` renders it, so
   https://hunch.tech/docs and `/docs.md` are the same words. Keep it in step with “HTML maps”
   in `hunch/Resources/config-README.md` in the Hunch repo. `npm test` checks its example.

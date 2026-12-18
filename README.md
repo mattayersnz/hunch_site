@@ -6,10 +6,10 @@ forming your own intuition. Next.js on Vercel. No accounts, API or database.
 ```bash
 npm install
 npm run dev     # http://localhost:4620
-npm test        # the demo's map is one Hunch can run
+npm test        # the demos' maps are ones Hunch can run
 npm run check   # types
 npm run build
 ```
 
-The demo's note and map are `site/public/maps/studio.md` and `studio.html`. They are the
-files the page runs, and the docs link to them.
+The two demos are notes and their maps in `site/public/maps/`, `studio` and `week`. They are
+the files the page runs, and the docs link to `studio`.

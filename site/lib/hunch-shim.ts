@@ -44,9 +44,16 @@ const shim = `(() => {
     });
 })();`;
 
-/** The map's own bytes, with the API and the app's no-network policy put in front. */
-export function mapDocument(html: string): string {
-    return html.replace("<head>", `<head><meta http-equiv="Content-Security-Policy" content="${policy}"><script>${shim}</script>`);
+// The corners Hunch's own buttons cover, as `HeaderLayout` gives them on Mac and on iPhone.
+const cornerStyle = `<style>:root{--hunch-top:56px;--hunch-left:86px;--hunch-right:104px}
+@media(max-width:560px){:root{--hunch-top:60px;--hunch-left:0px;--hunch-right:124px}}</style>`;
+
+/**
+ * The map's own bytes, with the API and the app's no-network policy put in front. With
+ * `corners`, it is told where a window's buttons sit, as it is when it fills one.
+ */
+export function mapDocument(html: string, corners = false): string {
+    return html.replace("<head>", () => `<head><meta http-equiv="Content-Security-Policy" content="${policy}">${corners ? cornerStyle : ""}<script>${shim}</script>`);
 }
 
 /** What the note says to a request from its map. */

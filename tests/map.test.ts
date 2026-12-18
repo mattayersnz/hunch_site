@@ -56,6 +56,39 @@ test("the map is offline and uses only the documented API", () => {
     assert.deepEqual([...calls].sort(), ["onChange", "read", "write"]);
 });
 
+const weekHtml = read("week.html");
+const week = read("week.md");
+
+interface Hours { index: number; name: string; hours: number }
+interface WeekRules {
+    readHours: (text: string) => Hours[];
+    setHours: (text: string, index: number, hours: number) => string;
+}
+
+const weekScript = weekHtml.slice(weekHtml.indexOf("<script>") + 8, weekHtml.indexOf("// --- drawing"));
+const weekRules = vm.runInNewContext(`${weekScript}; ({ readHours, setHours })`) as WeekRules;
+const hoursIn = (text: string): Hours[] => JSON.parse(JSON.stringify(weekRules.readHours(text)));
+
+test("the week's page reads each line's hours, and changes only that line's number", () => {
+    assert.deepEqual(hoursIn(week).map(({ name, hours }) => [name, hours]), [["drawing", 6], ["meetings", 11], ["walking", 3], ["email", 8]]);
+    for (const text of [week, week.replaceAll("\n", "\r\n"), week.trimEnd()]) {
+        for (const { index, hours } of hoursIn(text)) {
+            const after = weekRules.setHours(text, index, 14);
+            const expected = text.split("\n");
+            expected[index] = expected[index].replace(`${hours}h`, "14h");
+            assert.equal(after, expected.join("\n"));
+            assert.equal(weekRules.setHours(after, index, hours), text);
+        }
+    }
+});
+
+test("the week's page is offline, valid and uses only the documented API", () => {
+    assert.doesNotMatch(weekHtml, /https?:|\bfetch\(|<link|src=|@import|innerHTML|localStorage/);
+    new vm.Script(weekHtml.slice(weekHtml.indexOf("<script>") + 8, weekHtml.indexOf("</script>")));
+    const calls = new Set([...weekHtml.matchAll(/hunch\.(\w+)/g)].map((match) => match[1]));
+    assert.deepEqual([...calls].sort(), ["onChange", "read", "write"]);
+});
+
 test("a stale write is refused and the note is kept", () => {
     const written = answer({ hunch: "write", id: 1, base: "a", text: "b" }, "a");
     assert.deepEqual(written, { reply: { hunch: "reply", id: 1, text: "b" }, note: "b" });
@@ -67,4 +100,7 @@ test("the page adds the API without changing the map", () => {
     const page = mapDocument(html);
     assert.ok(page.includes("window.hunch ="));
     assert.ok(page.endsWith(html.slice(html.indexOf("<head>") + 6)));
+    // Only a page that fills a window is told where its buttons are.
+    assert.ok(!page.slice(0, page.indexOf("<script>")).includes("--hunch-top"));
+    assert.ok(mapDocument(html, true).includes("--hunch-top:56px"));
 });
