@@ -87,11 +87,7 @@ h3 {
     color: #c1c0bb;
     font-size: clamp(1.15rem, 1.8vw, 1.35rem);
     line-height: 1.52;
-}
-
-.heroDetail {
-    max-width: 560px;
-    margin: 20px 0 0;
+    text-wrap: pretty;
 }
 
 .appStoreLink {

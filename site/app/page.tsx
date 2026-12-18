@@ -26,13 +26,9 @@ export default function Home() {
                     <p className="eyebrow">Hunch</p>
                     <h1 id="hero-title">Creative work depends on what you can feel.</h1>
                     <p className="heroIntro">
-                        But an idea can be hard to feel from words alone. So in Hunch, any note can
-                        have its own HTML page, where you can see the idea, move it around and notice
-                        how you respond.
-                    </p>
-                    <p className="heroDetail">
-                        Hunch is a notes app for Mac and iPhone. A note and its page are linked, so
-                        changing one changes the other.
+                        Hunch is a notes app for Mac and iPhone, for ideas that are hard to feel from
+                        words alone. Any note can have its own linked HTML page, where you can see the
+                        idea, move it around and notice how you respond.
                     </p>
                     <a className="appStoreLink" href={appStoreUrl} aria-label="Download Hunch on the App Store">
                         <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
