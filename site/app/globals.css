@@ -121,6 +121,8 @@ h3 {
 
 .appStoreLink {
     display: inline-flex;
+    align-self: flex-start;
+    margin-top: 32px;
     opacity: .76;
     transition: opacity 160ms ease;
 }
@@ -456,10 +458,6 @@ button {
 
 .splitBody p + p:not(.agentDocs) {
     margin-top: 1em;
-}
-
-.splitBody .appStoreLink {
-    margin-top: 28px;
 }
 
 /* Cards that share one frame, with hairlines between them. */

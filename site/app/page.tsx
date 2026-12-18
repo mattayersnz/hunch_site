@@ -49,6 +49,9 @@ export default function Home() {
                         visualise the idea any way you like, move things around, and notice how
                         you respond as it takes shape.
                     </p>
+                    <a className="appStoreLink" href={appStoreUrl} aria-label="Download Hunch on the App Store">
+                        <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
+                    </a>
                     <nav className="heroLinks" aria-label="On this page">
                         <a className="textLink textLinkDown" href="#idea">The idea</a>
                         <a className="textLink textLinkDown" href="#files">Why maps</a>
@@ -157,9 +160,6 @@ export default function Home() {
                         together in your folder, with no account. Maps run offline, and can
                         read or change only their own note, once you allow it.
                     </p>
-                    <a className="appStoreLink" href={appStoreUrl} aria-label="Download Hunch on the App Store">
-                        <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
-                    </a>
                 </div>
             </section>
 
