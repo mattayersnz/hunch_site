@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { NoteMapDemo } from "./note-map-demo";
-import { Uses } from "./uses";
+import { Pages } from "./pages";
 
 const appStoreUrl = "https://apps.apple.com/nz/app/hunch/id6737346341";
 
@@ -11,25 +11,17 @@ const example = (name: string) => readFileSync(join(process.cwd(), "public", "ma
 const steps = [
     {
         title: "Write a note",
-        body: "A few rough lines are enough. Notes are plain Markdown.",
+        body: "A few rough lines are enough. It’s a plain Markdown file.",
     },
     {
-        title: "Ask for a map",
-        body: "Type /map and say what you want to see. An AI agent makes the page, or you can write the HTML yourself.",
+        title: "Give it an HTML page",
+        body: "Type /map and describe what you want to see. An AI agent writes the HTML file, or you can write it yourself.",
     },
     {
-        title: "Notice how you respond",
-        body: "Move things around. What you change on the map is saved in the note. An agent can’t feel what’s right. You can.",
+        title: "Use them together",
+        body: "The page is built from the note’s own words. Drag, tick or type on the page, and the note changes. Edit the note, and the page changes.",
     },
 ];
-
-function AppStoreLink() {
-    return (
-        <a className="appStoreLink" href={appStoreUrl} aria-label="Download Hunch on the App Store">
-            <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
-        </a>
-    );
-}
 
 export default function Home() {
     return (
@@ -39,11 +31,13 @@ export default function Home() {
                     <p className="eyebrow">Hunch</p>
                     <h1 id="hero-title">Creative work depends on what you can feel.</h1>
                     <p className="heroIntro">
-                        Hunch is a notes app for Mac and iPhone. Write an idea down, then turn the
-                        note into a map: a page where you can see the idea, move it around, and
-                        notice what feels right.
+                        Hunch is a notes app for Mac and iPhone where a note can have its own HTML
+                        page. Make the page into anything that helps you see the idea. The two are
+                        linked, so when you move something on the page, the note changes too.
                     </p>
-                    <AppStoreLink />
+                    <a className="appStoreLink" href={appStoreUrl} aria-label="Download Hunch on the App Store">
+                        <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
+                    </a>
                 </div>
 
                 <NoteMapDemo exampleNote={example("studio.md")} mapHtml={example("studio.html")} />
@@ -62,20 +56,24 @@ export default function Home() {
                 </ol>
             </section>
 
-            <section className="section" aria-labelledby="uses-title">
-                <h2 id="uses-title">When it helps</h2>
-                <Uses />
+            <section className="section" aria-labelledby="pages-title">
+                <h2 id="pages-title">The page can be anything</h2>
+                <p className="sectionText">
+                    It’s HTML, so it can look and work however you like. Try one, notice how you
+                    respond, and ask for another when it stops helping. An agent can write the
+                    file. Only you can feel what’s right.
+                </p>
+                <Pages />
             </section>
 
             <section className="section" aria-labelledby="app-title">
                 <h2 id="app-title">Your notes stay yours</h2>
                 <p className="sectionText">
-                    Notes and maps are plain files in a folder you choose, with no account. Maps
-                    work offline. Agents run on Apple Intelligence, or on Claude Code, Codex or
-                    Antigravity on your Mac, and Hunch asks before one sends your notes off your
-                    device.
+                    Notes and their pages are plain files in a folder you choose, with no account.
+                    A page works offline, and can only read or change its own note, once you allow
+                    it. Agents run on Apple Intelligence, or on Claude Code, Codex or Antigravity
+                    on your Mac, and Hunch asks before one sends your notes off your device.
                 </p>
-                <AppStoreLink />
             </section>
 
             <footer>

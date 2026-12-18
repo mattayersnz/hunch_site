@@ -12,9 +12,13 @@ words or in a shape you can move, and notice how you respond. An agent can make 
 no body, so the sensing stays the person's.
 
 **Keep it short.** The page is four parts: the headline beside a live map, how it works in
-three steps, when it helps, and what the app is. Each idea is said once. It was about 900 words
+three steps, six things a page can be, and what the app is. Each idea is said once. It was about 900 words
 in six sections, with the note and its map explained four ways, until 18 December 2026. Detail
 belongs in the docs.
+
+**Say “HTML page”, not “map”.** The app and the docs call it a map, and on this page that was
+too abstract: say it is an HTML file, that it can be made into anything, and that it is linked to
+the note. `/map` appears once, as the command you type.
 
 Say only what the app does. It runs on Mac and iPhone. Command-line agents are Mac only.
 
@@ -23,8 +27,8 @@ Say only what the app does. It runs on Mac and iPhone. Command-line agents are M
 - `site/app/page.tsx` is the page. `globals.css` holds the whole look: near-black, one yellow,
   system sans for reading and monospace for labels. Squared shapes with rounded
   corners (`--radius`, `--radius-control`), hairlines, no shadows, no circles or arcs.
-- `site/app/uses.tsx` is “When it helps”: a situation, a picture of its map and the `/map`
-  request. Show only maps Hunch can make.
+- `site/app/pages.tsx` is “The page can be anything”: six pictures as unlike each other as
+  possible. Show only pages that would run in Hunch.
 - `site/app/note-map-demo.tsx` is the demo. It opens on the map, with the note’s
   lines under it. The frame mounts after the page is listening, because the map asks for the note
   as it loads. `site/lib/hunch-shim.ts` gives the map the same

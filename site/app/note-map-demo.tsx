@@ -13,6 +13,7 @@ export function NoteMapDemo({ exampleNote, mapHtml }: { exampleNote: string; map
     const frameRef = useRef<HTMLIFrameElement>(null);
     const page = useMemo(() => mapDocument(mapHtml), [mapHtml]);
     const placed = note.split("\n").filter((line) => line.startsWith(". "));
+    const original = useMemo(() => new Set(exampleNote.split("\n")), [exampleNote]);
     const changed = note !== exampleNote;
 
     const tellMap = (message: NoteReply) => frameRef.current?.contentWindow?.postMessage(message, "*");
@@ -42,10 +43,10 @@ export function NoteMapDemo({ exampleNote, mapHtml }: { exampleNote: string; map
                 <div className="demoToolbar">
                     <div className="demoViews" role="group" aria-label="Example view">
                         <button type="button" className="demoViewButton" aria-pressed={view === "note"} onClick={() => setView("note")}>
-                            Note
+                            Note <span>.md</span>
                         </button>
                         <button type="button" className="demoViewButton" aria-pressed={view === "map"} onClick={() => setView("map")}>
-                            Map
+                            HTML page <span>.html</span>
                         </button>
                     </div>
                     {changed ? <button type="button" className="demoReset" onClick={() => updateNote(exampleNote)}>Reset</button> : null}
@@ -66,17 +67,25 @@ export function NoteMapDemo({ exampleNote, mapHtml }: { exampleNote: string; map
                             {/* Scripts and nothing else: no origin, no network, no reach into this page. */}
                             {/* The map asks for the note as it loads, so it waits until someone is listening. */}
                             {listening
-                                ? <iframe ref={frameRef} className="demoMap" title="Map of the note" sandbox="allow-scripts" srcDoc={page} />
+                                ? <iframe ref={frameRef} className="demoMap" title="The note’s HTML page" sandbox="allow-scripts" srcDoc={page} />
                                 : <div className="demoMap" />}
-                            <pre className="demoLines" aria-label="The same lines in the note">{placed.join("\n")}</pre>
+                            <div className="demoLines">
+                                <p>In the note</p>
+                                {/* A line the page has changed is lit, so the link between the two is seen. */}
+                                <pre>
+                                    {placed.map((line, index) => (
+                                        <span key={index} className={original.has(line) ? undefined : "demoLineChanged"}>{line}</span>
+                                    ))}
+                                </pre>
+                            </div>
                         </>
                     )}
                 </div>
             </div>
             <p className="demoHint">
                 {view === "note"
-                    ? "This is the note. Change a word, then look at the map."
-                    : "Drag one nearer or further away. The note underneath changes too."}
+                    ? "Change a word here, then look at the HTML page."
+                    : "This is the note’s HTML page. Drag one nearer or further away, and watch the note."}
             </p>
         </div>
     );
