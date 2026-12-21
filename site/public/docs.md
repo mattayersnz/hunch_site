@@ -1,10 +1,10 @@
-# Making a map for a Hunch note
+# Making an HTML page for a Hunch note
 
 Instructions for an AI agent, or a person, writing an HTML page that Hunch can open.
 
-Hunch is a Markdown notes app for Mac and iPhone. A note can have a **map**: one HTML page, made for that one note, that shows its words in a shape you can see and change. The Markdown file holds the data. The map reads it, and writes back to it.
+Hunch is a Markdown notes app for Mac and iPhone. A note can have an **HTML page** of its own, made for that one note, that shows its words in a shape you can see and change. The Markdown file holds the data. The page reads it, and writes back to it.
 
-Maps need Hunch 19.4.0 or later.
+HTML pages need Hunch 19.4.0 or later.
 
 ## The short version
 
@@ -18,7 +18,7 @@ Maps need Hunch 19.4.0 or later.
 
 ## Where to save it
 
-A collection is a flat folder of `.md` files. Its maps live in a hidden folder inside it.
+A collection is a flat folder of `.md` files. Its HTML pages live in a hidden folder inside it.
 
 ```text
 Notes/
@@ -30,21 +30,21 @@ Notes/
 
 - Match the note’s filename exactly, including spaces and capitals. Only the extension changes.
 - Create `.hunch/html/` if it isn’t there.
-- One note has one map. If a map already exists, change it only when the person asks, and keep a copy of the old one.
+- One note has one page. If a page already exists, change it only when the person asks, and keep a copy of the old one.
 - Use a regular file. Hunch won’t follow a symbolic link.
-- If the note is renamed, rename its map to match.
+- If the note is renamed, rename its page to match.
 - Leave everything else in `.hunch/` alone.
 
 If you can’t write files, give the person the whole HTML document and tell them this path.
 
-## What a map can do
+## What a page can do
 
 - Show the note as a board, a timeline, a chart, a drawing, a form, or anything else HTML, CSS, SVG, canvas and JavaScript can draw.
 - Let the person drag, tick, type, sort and filter.
 - Save what they change into the note, as ordinary Markdown.
 - Update itself when the note changes.
 
-## What a map can’t do
+## What a page can’t do
 
 Hunch runs the page offline in a sandbox.
 
@@ -58,7 +58,7 @@ Hunch runs the page offline in a sandbox.
 
 ## Filling the window
 
-A map fills the whole window, up to its top edge. Buttons sit over its top corners and stay there while the page scrolls:
+The page fills the whole window, up to its top edge. Buttons sit over its top corners and stay there while the page scrolls:
 
 - **Top right:** Hunch’s switch, which returns to the note, and its menu.
 - **Top left, on Mac:** the close, minimise and zoom buttons (the traffic lights). iPhone and iPad have nothing there.
@@ -135,7 +135,7 @@ Every call can reject. Catch it and tell the person in the page.
 
 | Message | Meaning | What to do |
 | --- | --- | --- |
-| `denied` | The person didn’t allow access. | Say the map needs permission. They can reopen the note to be asked again. |
+| `denied` | The person didn’t allow access. | Say the page needs permission. They can reopen the note to be asked again. |
 | `conflict` | The note changed since you read it. | Read it again and redraw. Let the person repeat the change. Never save the old text over the new. |
 | `unavailable` | The note isn’t open, or is being saved. | Ask them to try again. |
 | `saveFailed` | The file couldn’t be written. | Say it wasn’t saved. Keep what they typed. |
@@ -164,9 +164,9 @@ See [[Another note]]
 - A line in square brackets is dialogue: something the writer heard from another voice. Never reword, merge or invent these.
 - Other agents sign their comments, as in `// Name: text`. Leave those alone.
 
-If you want to store something new, such as a position or a rating, put it at the end of the line it belongs to, in words a person can read and type. Hunch’s own near and far map writes `. a small studio by the river :: near`.
+If you want to store something new, such as a position or a rating, put it at the end of the line it belongs to, in words a person can read and type. Hunch’s own near and far page writes `. a small studio by the river :: near`.
 
-## Rules for a good map
+## Rules for a good page
 
 **Keep the note safe**
 
@@ -184,13 +184,13 @@ If you want to store something new, such as a position or a rating, put it at th
 
 **Help the person notice**
 
-Hunch is for forming intuition, the sense you have in your body about a piece of work. The map gives someone something to respond to. It doesn’t decide for them.
+Hunch is for forming intuition, the sense you have in your body about a piece of work. The page gives someone something to respond to. It doesn’t decide for them.
 
 - Answer one question with one shape. Which of these pulls me? What am I avoiding? What keeps coming back?
 - Let them move things and see the result straight away.
 - Don’t score, rank or summarise how they feel. Leave the conclusion to them.
 
-## A complete map
+## A complete page
 
 This shows the note’s tasks, open and done, and saves each tick. Save it as `.hunch/html/<note name>.html`.
 
@@ -260,12 +260,12 @@ function taskRow(row, original) {
 function problem(error) {
   const message = String(error?.message ?? error);
   if (message.includes("conflict")) return "The note changed. Here is the latest.";
-  if (message.includes("denied")) return "This map needs permission to read the note.";
+  if (message.includes("denied")) return "This page needs permission to read the note.";
   return message;
 }
 
 async function start() {
-  if (!window.hunch) return say("Open this map in Hunch.");
+  if (!window.hunch) return say("Open this page in Hunch.");
   try {
     await render(await hunch.read());
     hunch.onChange(text => render(text).catch(error => say(problem(error))));
@@ -279,7 +279,7 @@ start();
 </html>
 ```
 
-For a map with dragging and keyboard control, see [studio.html](https://hunch.tech/maps/studio.html) and its note, [studio.md](https://hunch.tech/maps/studio.md).
+For a page with dragging and keyboard control, see [studio.html](https://hunch.tech/maps/studio.html) and its note, [studio.md](https://hunch.tech/maps/studio.md).
 
 ## Before you finish
 
@@ -288,7 +288,7 @@ For a map with dragging and keyboard control, see [studio.html](https://hunch.te
 - Nothing sits under the buttons in the top corners, at desktop and phone widths, with any drawer or dialog open.
 - It works when the note is empty, and when permission is refused.
 - Making a change and then looking at the Markdown shows only that line changed.
-- Editing the Markdown and going back to the map shows the new words.
+- Editing the Markdown and going back to the page shows the new words.
 
 Then tell the person:
 

@@ -51,7 +51,7 @@ export default function Home() {
             <section className="section" aria-labelledby="pages-title">
                 <h2 id="pages-title">Every project can have its own page</h2>
                 <p className="sectionText">
-                    Arrange each one in the way that makes sense to you. Type <code>/map</code> in
+                    Arrange each one in the way that makes sense to you. Type <code>/html</code> in
                     Hunch’s chat and say how you want to work with the note, and an AI agent writes
                     the HTML file. Or write it yourself. When it stops helping, ask for another.
                 </p>

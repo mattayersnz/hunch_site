@@ -33,9 +33,10 @@ what matters, and why Markdown keeps it open. Each idea is said once. Detail bel
 **Words on the left, the live thing on the right.** Headings are left-aligned, with a hairline
 between sections. A centred version was tried and turned down the same day.
 
-**Say “HTML page”, not “map”.** The app and the docs call it a map, and on this page that was
-too abstract: say it is an HTML file, that it can be made into anything, and that it is linked to
-the note. `/map` appears once, as the command you type.
+**Say “HTML page”, not “map”.** “Map” was too abstract. Say it is an HTML file, that it can be made
+into anything, and that it is linked to the note. `/html` appears once, as the command you type.
+The app and the docs say the same since 19.5.5, when the command stopped being `/map`. Only the
+code, and the addresses under `/maps/`, still use the old word.
 
 Say only what the app does. It runs on Mac and iPhone. Command-line agents are Mac only.
 
@@ -64,7 +65,7 @@ Say only what the app does. It runs on Mac and iPhone. Command-line agents are M
   maps. Each map must stay one offline file using only the documented API, and must change only
   the line being changed. `npm test` checks that.
 - `site/public/docs.md` is the docs for agents making maps. `site/app/docs` renders it, so
-  https://hunch.tech/docs and `/docs.md` are the same words. Keep it in step with “HTML maps”
+  https://hunch.tech/docs and `/docs.md` are the same words. Keep it in step with “HTML pages”
   in `hunch/Resources/config-README.md` in the Hunch repo. `npm test` checks its example.
 - `site/content/privacy.md` and `support.md` are https://hunch.tech/privacy and `/support`. The
   App Store listing and the app's Settings link to them. When the app changes what it stores,

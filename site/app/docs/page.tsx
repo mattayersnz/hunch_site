@@ -8,7 +8,7 @@ const docs = renderDocs(readFileSync(join(process.cwd(), "public", "docs.md"), "
 
 export const metadata = {
     title: `${docs.title} · Hunch`,
-    description: "How an AI agent or a person makes an HTML map for a Hunch note: where to save it, what it can do, and the window.hunch API.",
+    description: "How an AI agent or a person makes an HTML page for a Hunch note: where to save it, what it can do, and the window.hunch API.",
     alternates: { canonical: "https://hunch.tech/docs", types: { "text/markdown": "https://hunch.tech/docs.md" } },
 };
 

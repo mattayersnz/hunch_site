@@ -38,11 +38,11 @@ Open **Settings**, then **Agents**, choose the agent, and look under "Runs on". 
 
 These work only on a Mac, and you need to install them and sign in yourself. Hunch also needs a small helper script. Open **Settings**, then **Agents**, choose the agent, and press **install helper**. Save it with the folder and name Hunch suggests, because macOS only runs it from there.
 
-## Making a map
+## Making an HTML page
 
-Open a saved note and ask your chat agent for one: type `/map`, then how you want to see the note. The agent needs **create maps** turned on under "May" in its settings.
+Open a saved note and ask your chat agent for one: type `/html`, then how you want to see the note. The first time, Hunch asks whether the agent may create HTML. In Hunch 19.5.4 and earlier, type `/map` instead.
 
-Use the switch beside the menu, or **⌘E** on Mac, to move between a note and its map. If you'd like to write the page yourself or use another agent, see [the docs](/docs).
+Use the switch beside the menu, or **⌘E** on Mac, to move between a note and its page. If you'd like to write the page yourself or use another agent, see [the docs](/docs).
 
 ## Your privacy
 

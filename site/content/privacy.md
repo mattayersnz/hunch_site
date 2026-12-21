@@ -48,14 +48,14 @@ To take it back, open **Settings**, then **Agents**, choose the agent, and press
 
 Earlier versions show who receives your notes when you choose a model, but don't ask separately.
 
-## Maps
+## HTML pages
 
-A map is a page that belongs to one note. It runs offline and can't send anything over the internet. It can read or change only its own note, and only after you allow it.
+An HTML page belongs to one note. It runs offline and can't send anything over the internet. It can read or change only its own note, and only after you allow it.
 
 ## Deleting your information
 
 - **Notes:** delete the files in Finder or Files.
-- **Settings and agent memory:** delete the hidden `.hunch` folder beside your notes. This also deletes your maps.
+- **Settings and agent memory:** delete the hidden `.hunch` folder beside your notes. This also deletes your HTML pages.
 - **The search index and preferences:** delete the app.
 - **Anything an AI company keeps:** use your account with that company, or contact them.
 

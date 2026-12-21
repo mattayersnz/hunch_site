@@ -207,7 +207,7 @@ async function start() {
     hunch.onChange(render);
     new ResizeObserver(draw).observe(field);
   } catch (error) {
-    status.textContent = window.hunch ? "This map needs your permission to read the note." : "Open this map in Hunch.";
+    status.textContent = window.hunch ? "This page needs your permission to read the note." : "Open this page in Hunch.";
   }
 }
 start();
