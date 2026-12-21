@@ -6,22 +6,27 @@ then record the new commit in the Hunch repo.
 
 ## What the page is for
 
-Intuition, a sense felt in the body, is key to the creative process. Notes and maps (`.md`
-and `.html`) are not that sense, and the page says so. They prompt it: you see an idea in
-words or in a shape you can move, and notice how you respond. An agent can make a map; it has
-no body, so the sensing stays the person's.
+**The problem.** Someone keeps their work in a Markdown file. Then there are more people, more
+AI agents and more moving parts, and the file becomes too much to work with. This is Matt's own
+experience of using Hunch, and it is what the page is about.
 
-**Feeling is the headline, and it runs through every part.** “Creative work depends on what you
-can feel” is the core idea. The HTML page is how Hunch helps: it extends a note into something
-you can see and move, so you can notice what you feel. Matt asked for both on 18 December 2026,
-after a version that led with the feature instead. So never lead with the feature alone, and
-never let the feeling hide how it works: one note, two files with the same name, one window
-with a switch, and a change in one shows in the other. The header has to join the two: an idea
-can be hard to feel from words alone, so a note can have its own HTML page.
+**The answer.** An HTML page made for that one note arranges the work in a way that suits the
+project. What matters is brought up and the rest is quiet, so there is time for it.
 
-**Keep it short.** The page is five parts: the headline beside a working Hunch window, the two
-files changing each other, how to get a page in three steps, six things a page can be, and where
-the files live. Each idea is said once. Detail belongs in the docs.
+**Markdown is half of the answer.** Each line of the note is a small piece of information that
+any app, person, script or agent can read and change, and the HTML page works straight from it.
+That is what “a small database” means here. Always say so beside the word, so nobody expects
+tables or queries.
+
+**Intuition is the reason, not the headline.** Good decisions come from staying with what matters
+long enough to sense what it needs. An agent can arrange a page; what matters is the person's to
+say. It has its own part, fourth, and the others don't repeat it. Versions that led with feeling
+and ones that led with the feature were both turned down on 21 December 2026: lead with the
+problem.
+
+**Keep it short.** The page is five parts: the problem and answer beside a working Hunch window,
+the note as a small database, a page for each project and how to get one, taking your time with
+what matters, and why Markdown keeps it open. Each idea is said once. Detail belongs in the docs.
 
 **Words on the left, the live thing on the right.** Headings are left-aligned, with a hairline
 between sections. A centred version was tried and turned down the same day.
@@ -37,22 +42,25 @@ Say only what the app does. It runs on Mac and iPhone. Command-line agents are M
 - `site/app/page.tsx` is the page. `globals.css` holds the whole look: near-black, one yellow,
   system sans for reading and monospace for labels. Squared shapes with rounded
   corners (`--radius`, `--radius-control`), hairlines, no shadows, no circles or arcs.
-- `site/app/pages.tsx` is “The page can be anything”: six pictures as unlike each other as
-  possible. Show only pages that would run in Hunch.
+- `site/app/pages.tsx` is “Every project can have its own page”: six ways to arrange work, as
+  unlike each other as possible. Show only pages that would run in Hunch.
 - `site/app/hunch-window.tsx` is the working window at the top. Its corners, button sizes and
   pixel icons are the app's own (`HeaderLayout`, `HeaderPixels` and `MenuGlyph` there), so keep
   them in step. It opens on the note and turns to the page once, by itself, unless someone has
   touched it or asked for less motion. Hide a side with opacity and `inert`, never
   `visibility`, which stops the browser drawing the frame.
 - `site/app/linked-demo.tsx` is the side-by-side view, which the app doesn't have: it shows one
-  side at a time. A changed line is lit in both.
+  side at a time. A changed line is lit in both. “Add the next message” writes a line from a
+  person or an agent into the note; `site/lib/garden.ts` holds the messages and where each goes.
 - `site/app/linked-note.ts` joins a note to its page for both demos. The frame mounts after it is
   listening, because the map asks for the note as it loads. `site/lib/hunch-shim.ts` gives the
   map the same `window.hunch` the app does (`HTMLMapBridge.swift` there), so keep names and the
   `conflict` rule in step with it. Only `read`, `write` and `onChange` exist here.
-- `site/public/maps/studio.{md,html}` and `week.{md,html}` are real Hunch notes and maps. The docs
-  link to `studio`. Each map must stay one offline file using only the documented API, and must
-  change only the line being changed. `npm test` checks that.
+- `site/public/maps/garden.{md,html}` is the example in both demos: a community garden, all
+  invented, and long enough to show the problem. Bringing a job up adds ` !`, Hunch's own focus
+  marker. `studio.{md,html}` is the one the docs link to. Both are real Hunch notes and
+  maps. Each map must stay one offline file using only the documented API, and must change only
+  the line being changed. `npm test` checks that.
 - `site/public/docs.md` is the docs for agents making maps. `site/app/docs` renders it, so
   https://hunch.tech/docs and `/docs.md` are the same words. Keep it in step with “HTML maps”
   in `hunch/Resources/config-README.md` in the Hunch repo. `npm test` checks its example.

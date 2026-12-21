@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What matters now</title>
+<style>
+:root { color-scheme: dark; --page: #101010; --card: #1e1e1c; --line: #2a2a28; --edge: #3a3a36; --quiet: #8f8e89; --text: #f2f1ed; --accent: #ffbf00; }
+* { box-sizing: border-box; }
+html { background: var(--page); }
+body { max-width: 760px; margin: 0 auto; padding: 24px; padding-top: max(24px, var(--hunch-top, 0px)); color: var(--text);
+  font: 14px/1.4 ui-sans-serif, system-ui, -apple-system, sans-serif; overflow-wrap: anywhere; }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 19px; font-weight: 570; letter-spacing: -.02em; }
+#status { color: var(--quiet); font-size: 12px; }
+h2 { margin-bottom: 10px; color: var(--quiet); font: 600 10px/1 ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:is(button, input, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#ways { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 11px; }
+#ways button { padding: 6px 11px; border: 0; border-radius: 8px; background: none; color: var(--quiet); font-size: 12px; }
+#ways button:hover { color: var(--text); }
+#ways button[aria-pressed=true] { background: #2c2c29; color: var(--text); }
+#matters { margin-bottom: 26px; }
+#matters .line { padding: 11px 8px 11px 13px; margin-bottom: 7px; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); font-size: 15px; }
+#none { padding: 13px; border: 1px dashed var(--edge); border-radius: 12px; color: var(--quiet); }
+.line { display: flex; align-items: flex-start; gap: 11px; padding: 5px 8px 5px 0; }
+.line label { display: flex; flex: 1; align-items: flex-start; gap: 11px; min-width: 0; padding: 3px 0; cursor: pointer; }
+.line input { flex: none; width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
+.what { min-width: 0; }
+.what small { margin-left: 7px; color: var(--quiet); font-size: 12px; white-space: nowrap; }
+.done .what span { color: var(--quiet); text-decoration: line-through; }
+.word { padding-left: 28px; color: #bdbcb6; }
+.changed .what span { color: var(--accent); }
+.move { flex: none; display: grid; width: 28px; height: 28px; place-items: center; padding: 0; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--quiet); }
+.move:hover { border-color: var(--edge); color: var(--accent); }
+.move svg { width: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+details { border-top: 1px solid var(--line); }
+summary { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 8px 0; border-radius: 6px; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: 6px; height: 6px; margin: 0 11px 0 4px; border: solid var(--quiet); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
+[open] > summary::after { transform: rotate(45deg); }
+summary b { flex: 1; font-weight: 500; }
+summary small { color: var(--quiet); font-size: 12px; }
+summary .new { color: var(--accent); }
+details > div { padding-bottom: 12px; }
+@media (pointer: coarse) { .move { width: 40px; height: 40px; margin: -6px 0; } #ways button { padding: 11px 13px; } }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>What matters now</h1><p id="status" role="status"></p></div>
+  <div id="ways" role="group" aria-label="Group the work">
+    <button type="button" data-way="area" aria-pressed="true">By area</button>
+    <button type="button" data-way="who" aria-pressed="false">By person</button>
+  </div>
+</header>
+<main hidden>
+  <section id="matters" aria-labelledby="mattersTitle"><h2 id="mattersTitle">What matters now</h2><div id="up"></div>
+    <p id="none">Nothing yet. Open a group and bring up what matters.</p></section>
+  <section aria-labelledby="restTitle"><h2 id="restTitle">Everything else</h2><div id="rest"></div></section>
+</main>
+<script>
+// Each line of the note is one record. "[ ] Rosa: fix the tap" is a job, and ". " or "// "
+// starts something a person or an agent said. An emoji starts an area, which holds the lines
+// below it. A job ending in " !" matters now, which is how Hunch marks focus anywhere.
+const JOB = /^\[( |x|X)\] (.*?)( !)?(\s*)$/;
+const WORD = /^(?:\. |\/\/ ?)(.*\S)\s*$/;
+const AREA = /^\p{Extended_Pictographic}/u;
+
+function readLines(text) {
+  let area = "Everything";
+  return text.split("\n").flatMap((line, index) => {
+    if (AREA.test(line)) { area = line.trim(); return []; }
+    const job = JOB.exec(line), said = job ? job[2] : WORD.exec(line)?.[1];
+    if (!said?.trim()) return [];
+    const [, who, what] = /^(\p{L}[\p{L}'’-]{0,19}): (.+)$/u.exec(said) || [, "Anyone", said];
+    return [{ index, area, who, what, job: !!job, done: !!job && job[1] !== " ", up: !!job?.[3] }];
+  });
+}
+
+function changeJob(text, index, { done, up }) {
+  const lines = text.split("\n");
+  lines[index] = lines[index].replace(JOB, (_, box, words, mark, end) =>
+    "[" + (done === undefined ? box : done ? "x" : " ") + "] " + words + ((up ?? !!mark) ? " !" : "") + end);
+  return lines.join("\n");
+}
+
+function group(lines, way) {
+  const groups = new Map();
+  for (const line of lines) {
+    // Placed even when its first line is brought up, so the groups never change order.
+    if (!groups.has(line[way])) groups.set(line[way], []);
+    if (!line.up) groups.get(line[way]).push(line);
+  }
+  return [...groups].filter(([, items]) => items.length).map(([name, items]) => ({ name, items: [...items.filter(item => !item.done), ...items.filter(item => item.done)] }));
+}
+// --- drawing
+
+const find = id => document.getElementById(id);
+const statusLine = find("status");
+const ways = [...document.querySelectorAll("[data-way]")];
+const unfolded = new Set();
+let current = "", first = null, way = "area", saving = false;
+
+function make(tag, props, ...children) {
+  const element = Object.assign(document.createElement(tag), props);
+  element.append(...children);
+  return element;
+}
+
+function arrow(up) {
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), path = document.createElementNS(ns, "path");
+  svg.setAttribute("viewBox", "0 0 14 14");
+  svg.setAttribute("aria-hidden", "true");
+  path.setAttribute("d", up ? "M7 12V2M3 6l4-4 4 4" : "M7 2v10M3 8l4 4 4-4");
+  svg.append(path);
+  return svg;
+}
+
+const isNew = line => !first.has(line.who + line.what);
+// Lit while it differs from the note as this page first found it.
+const isChanged = line => isNew(line) || first.get(line.who + line.what) !== "" + line.done + line.up;
+
+function row(line) {
+  const beside = line.up ? line.who + ", " + line.area : way === "area" ? line.who : line.area;
+  const what = make("div", { className: "what" }, make("span", { textContent: line.what }), make("small", { textContent: beside }));
+  const element = make("div", { className: "line" });
+  element.classList.toggle("changed", isChanged(line));
+  element.classList.toggle("done", line.done);
+  element.classList.toggle("word", !line.job);
+  if (!line.job) { element.append(what); return element; }
+  const box = make("input", { type: "checkbox", checked: line.done });
+  box.dataset.key = "done" + line.index;
+  box.onchange = () => save(line, { done: box.checked });
+  const move = make("button", { type: "button", className: "move", title: line.up ? "Put back" : "Bring up" }, arrow(!line.up));
+  move.setAttribute("aria-label", (line.up ? "Put back: " : "Bring up: ") + line.what);
+  move.dataset.key = "move" + line.index;
+  move.onclick = () => save(line, { up: !line.up });
+  element.append(make("label", {}, box, what), move);
+  return element;
+}
+
+function fold({ name, items }) {
+  const key = way + name, open = items.filter(item => item.job && !item.done).length, fresh = items.filter(isNew).length;
+  const summary = make("summary", {}, make("b", { textContent: name }));
+  if (fresh) summary.append(make("small", { className: "new", textContent: fresh + " new" }));
+  summary.append(make("small", { textContent: open + " open" }));
+  summary.dataset.key = "fold" + key;
+  const element = make("details", { open: unfolded.has(key) }, summary, make("div", {}, ...items.map(row)));
+  element.dataset.fold = key;
+  return element;
+}
+
+function draw(problem = "") {
+  const lines = readLines(current), up = lines.filter(line => line.up);
+  first ??= new Map(lines.map(line => [line.who + line.what, "" + line.done + line.up]));
+  const title = current.split("\n").find(line => line.startsWith("# "));
+  if (title) document.querySelector("h1").textContent = title.slice(2).trim();
+  // The rows are made again each time, so open groups and the keyboard are put back as they
+  // were. Read here, because a group's own toggle event can arrive after the next redraw.
+  document.querySelectorAll("details").forEach(element => unfolded[element.open ? "add" : "delete"](element.dataset.fold));
+  const key = document.activeElement?.dataset?.key;
+  find("up").replaceChildren(...up.map(row));
+  find("none").hidden = up.length > 0;
+  find("rest").replaceChildren(...group(lines, way).map(fold));
+  if (key) [...document.querySelectorAll("[data-key]")].find(element => element.dataset.key === key)?.focus({ preventScroll: true });
+  ways.forEach(button => button.setAttribute("aria-pressed", button.dataset.way === way));
+  const jobs = lines.filter(line => line.job);
+  statusLine.textContent = problem || (jobs.length ? `${jobs.filter(job => !job.done).length} of ${jobs.length} jobs open` : "Add a job such as “[ ] Rosa: fix the tap” to the note.");
+  document.querySelector("main").hidden = false;
+}
+
+async function save(line, change) {
+  if (saving) return draw();
+  saving = true;
+  let problem = "";
+  try {
+    current = await hunch.write(changeJob(current, line.index, change), current);
+  } catch (error) {
+    // The note changed underneath. Show what it says now and leave the next move to the person.
+    problem = "Not saved. " + (error.message || error);
+    try { current = await hunch.read(); } catch {}
+  } finally {
+    saving = false;
+  }
+  draw(problem);
+}
+
+ways.forEach(button => button.onclick = () => { way = button.dataset.way; draw(); });
+
+async function start() {
+  try {
+    current = await hunch.read();
+    draw();
+    hunch.onChange(text => { current = text; draw(); });
+  } catch (error) {
+    statusLine.textContent = window.hunch ? "This page needs your permission to read the note." : "Open this page in Hunch.";
+  }
+}
+start();
+</script>
+</body>
+</html>

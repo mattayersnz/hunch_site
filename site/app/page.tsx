@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { SwitchIcon } from "./hunch-icons";
 import { HunchWindow } from "./hunch-window";
 import { LinkedDemo } from "./linked-demo";
 import type { NotePair } from "./linked-note";
@@ -15,8 +14,9 @@ function pair(file: string): NotePair {
     return { name: markdown.split("\n")[0].replace(/^# /, ""), markdown, html: read(`${file}.html`) };
 }
 
-const studio = pair("studio");
-const week = pair("week");
+const garden = pair("garden");
+const jobs = garden.markdown.split("\n").filter((line) => line.startsWith("["));
+const kilobytes = (Buffer.byteLength(garden.markdown) / 1000).toFixed(1);
 
 export default function Home() {
     return (
@@ -24,85 +24,79 @@ export default function Home() {
             <section className="hero" aria-labelledby="hero-title">
                 <div className="heroCopy">
                     <p className="eyebrow">Hunch</p>
-                    <h1 id="hero-title">Creative work depends on what you can feel.</h1>
+                    <h1 id="hero-title">When your work gets too much for a note, give it a page.</h1>
                     <p className="heroIntro">
-                        Hunch is a notes app for Mac and iPhone, for ideas that are hard to feel from
-                        words alone. Any note can have its own linked HTML page, where you can see the
-                        idea, move it around and notice how you respond.
+                        You’re working with more people, more AI agents and more moving parts, and it
+                        all ends up in one long file. Hunch is a notes app for Mac and iPhone that
+                        links an HTML page to that file, so you can arrange the work in a way you can
+                        work with.
                     </p>
                     <a className="appStoreLink" href={appStoreUrl} aria-label="Download Hunch on the App Store">
                         <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
                     </a>
                 </div>
-                <HunchWindow pair={studio} />
+                <HunchWindow pair={garden} />
             </section>
 
             <section className="section" aria-labelledby="linked-title">
-                <h2 id="linked-title">Move it until it feels right</h2>
+                <h2 id="linked-title">The note is a small database</h2>
                 <p className="sectionText">
-                    In the Markdown, this week is a list of numbers. On its HTML page, every hour is
-                    a square. Drag a row, and the number changes. Type a new number, and the squares
-                    change.
+                    Each line of a Markdown file holds one piece of the work: a job, a name, a message.
+                    The HTML page reads those lines, arranges them, and writes your changes back. So
+                    the page can change shape as often as you like, and the work stays in one place.
                 </p>
-                <LinkedDemo pair={week} />
-            </section>
-
-            <section className="section" aria-labelledby="make-title">
-                <h2 id="make-title">Make a page for what you’re sensing</h2>
-                <ol className="steps">
-                    <li>
-                        <div className="stepPicture" aria-hidden="true">
-                            <div className="pictureNote">
-                                <b>{studio.name}</b>
-                                <span>. the small room by the river</span>
-                                <span>. a desk in someone else’s office</span>
-                                <span>. keep working from home</span>
-                            </div>
-                        </div>
-                        <h3>Write a note</h3>
-                        <p>Put down what you have so far. A few rough lines are enough.</p>
-                    </li>
-                    <li>
-                        <div className="stepPicture" aria-hidden="true">
-                            <div className="pictureChat"><b>/map</b> let me move these nearer or further away<i /></div>
-                        </div>
-                        <h3>Describe what you want to see</h3>
-                        <p>Type /map in Hunch’s chat, and an AI agent writes the HTML file. Or write it yourself.</p>
-                    </li>
-                    <li>
-                        <div className="stepPicture" aria-hidden="true">
-                            <div className="pictureSwitch"><SwitchIcon page /></div>
-                        </div>
-                        <h3>Press the switch</h3>
-                        <p>The note turns into its page, in the same window. On a Mac, ⌘E does the same.</p>
-                    </li>
-                </ol>
+                <LinkedDemo pair={garden} />
             </section>
 
             <section className="section" aria-labelledby="pages-title">
-                <h2 id="pages-title">The page can be anything</h2>
+                <h2 id="pages-title">Every project can have its own page</h2>
                 <p className="sectionText">
-                    It’s HTML, so it can look and work however you like. Try one, notice how you
-                    respond, and ask for another when it stops helping. An agent can write the
-                    file. Only you can feel what’s right.
+                    Arrange each one in the way that makes sense to you. Type <code>/map</code> in
+                    Hunch’s chat and say how you want to work with the note, and an AI agent writes
+                    the HTML file. Or write it yourself. When it stops helping, ask for another.
                 </p>
                 <Pages />
             </section>
 
-            <section className="section files" aria-labelledby="files-title">
+            <section className="section split" aria-labelledby="matters-title">
                 <div>
-                    <h2 id="files-title">What you write stays yours</h2>
+                    <h2 id="matters-title">Take your time with what matters</h2>
+                    <p className="sectionText">
+                        In this garden, an agent can count that Joan did 9 of the last 12 jobs. Someone who
+                        knows her can sense that she’s tired.
+                    </p>
+                    <p className="sectionText">
+                        Good decisions come from staying with the important things long enough to
+                        sense what they need. When the noise is out of the way, you can. An agent can
+                        arrange the page, but what matters is yours to say.
+                    </p>
+                </div>
+                <div className="quietNote" role="img" aria-label="The garden’s jobs, faded back so that one stands out: ask Joan how she’s doing.">
+                    {jobs.map((line) => (
+                        <p key={line} className={line.includes("ask Joan") ? "quietNoteLit" : undefined}>{line}</p>
+                    ))}
+                </div>
+            </section>
+
+            <section className="section split" aria-labelledby="files-title">
+                <div>
+                    <h2 id="files-title">Markdown keeps it open</h2>
+                    <p className="sectionText">
+                        It’s plain text, so it’s small, quick to read and easy to change. People,
+                        scripts and AI agents can all work in the same file, in Hunch or any other app.
+                        If you stop using Hunch, you still have everything.
+                    </p>
                     <dl className="facts">
                         <div>
                             <dt>The name is the link</dt>
                             <dd>Give an HTML file the note’s name, put it in .hunch/html, and Hunch pairs them. Rename the note in Hunch and its page follows.</dd>
                         </div>
                         <div>
-                            <dt>It runs inside Hunch</dt>
-                            <dd>The page opens in the app’s own window and works offline. There’s no browser, server or account.</dd>
+                            <dt>Small, and offline</dt>
+                            <dd>The garden’s note is {kilobytes} KB. Hunch is about 16 MB on a Mac, and its pages run inside it, with no browser, server or account.</dd>
                         </div>
                         <div>
-                            <dt>It only sees its own note</dt>
+                            <dt>A page only sees its own note</dt>
                             <dd>Hunch asks before a page can read or change the note, and asks again if the page’s HTML changes.</dd>
                         </div>
                         <div>
@@ -111,11 +105,11 @@ export default function Home() {
                         </div>
                     </dl>
                 </div>
-                <div className="folder" role="img" aria-label={`In the Notes folder, ${studio.name}.md sits beside a hidden .hunch/html folder holding ${studio.name}.html.`}>
+                <div className="folder" role="img" aria-label={`In the Notes folder, ${garden.name}.md sits beside a hidden .hunch/html folder holding ${garden.name}.html.`}>
                     <p>Notes</p>
-                    <p className="folderIn folderFile">{studio.name}<b>.md</b></p>
+                    <p className="folderIn folderFile">{garden.name}<b>.md</b></p>
                     <p className="folderIn">.hunch / html</p>
-                    <p className="folderIn folderDeep folderFile">{studio.name}<b>.html</b></p>
+                    <p className="folderIn folderDeep folderFile">{garden.name}<b>.html</b></p>
                 </div>
             </section>
 

@@ -397,6 +397,7 @@ button {
 
 .windowCorner button:focus-visible,
 .fileChoice button:focus-visible,
+.messageButton:focus-visible,
 .resetButton:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -419,6 +420,11 @@ button {
     font-size: 1.15rem;
 }
 
+.sectionText code {
+    color: var(--text);
+    font: .9em ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 .linked {
     display: grid;
     margin-top: 40px;
@@ -434,7 +440,7 @@ button {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    height: 480px;
+    height: 600px;
 }
 
 .linkedSide + .linkedSide {
@@ -453,10 +459,34 @@ button {
     min-height: 0;
 }
 
-.linkedSide .resetButton {
-    position: absolute;
-    right: 16px;
-    bottom: 16px;
+.linkedActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.linkedActions p {
+    width: 100%;
+    max-width: 680px;
+    margin: 0;
+    font-size: 14px;
+}
+
+.messageButton {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: var(--radius-control);
+    background: var(--accent);
+    color: #101208;
+    font: 600 14px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.messageButton:disabled {
+    background: var(--surface-raised);
+    color: var(--quiet);
+    cursor: default;
 }
 
 .fileLabel {
@@ -474,7 +504,6 @@ button {
     font-weight: 600;
 }
 
-.steps,
 .pages {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -484,77 +513,12 @@ button {
     list-style: none;
 }
 
-.steps h3,
 .pages h3 {
     margin-bottom: 8px;
 }
 
-.steps p,
 .pages p {
     margin-bottom: 0;
-}
-
-.stepPicture {
-    display: grid;
-    height: 208px;
-    margin-bottom: 24px;
-    place-items: center;
-    padding: 24px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: rgb(255 255 255 / .02);
-}
-
-.pictureNote {
-    display: grid;
-    gap: 8px;
-    color: var(--muted);
-    font: 12px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-.pictureNote b {
-    margin-bottom: 4px;
-    color: var(--text);
-    font-size: 15px;
-    font-weight: 800;
-}
-
-.pictureChat {
-    padding: 14px 16px;
-    border: 1px solid #3a3a37;
-    border-radius: 12px;
-    background: #1c1c1b;
-    color: #d7d6d1;
-    font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-.pictureChat b {
-    color: var(--accent);
-    font-weight: 600;
-}
-
-.pictureChat i {
-    display: inline-block;
-    width: 2px;
-    height: 1.15em;
-    margin-left: 3px;
-    background: var(--accent);
-    vertical-align: -.2em;
-}
-
-.pictureSwitch {
-    display: grid;
-    width: 112px;
-    height: 112px;
-    place-items: center;
-    border: 1px solid #3a3a37;
-    border-radius: 28px;
-    background: #1c1c1b;
-    color: var(--text);
-}
-
-.pictureSwitch .hunchIcon {
-    width: 48px;
 }
 
 .figure {
@@ -806,11 +770,35 @@ button {
 }
 
 /* As at the top: the words on the left, the thing itself on the right. */
-.files {
+.split {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
     align-items: center;
     gap: clamp(48px, 5vw, 76px);
+}
+
+/* The whole note, faded back until one line is left to look at. */
+.quietNote {
+    padding: clamp(20px, 3vw, 36px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #101010;
+    color: #343431;
+    font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.quietNote p {
+    overflow: hidden;
+    margin: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.quietNote .quietNoteLit {
+    padding: 14px 0;
+    color: var(--accent);
+    font-size: 15px;
+    white-space: normal;
 }
 
 .folder {
@@ -1124,35 +1112,26 @@ footer a:focus-visible {
 }
 
 @media (max-width: 760px) {
-    .steps,
-    .pages {
+        .pages {
         grid-template-columns: minmax(0, 1fr);
         gap: 48px;
         max-width: 480px;
     }
 
     .linked,
-    .files,
+    .split,
     .docsBody {
         grid-template-columns: minmax(0, 1fr);
     }
 
     .linkedSide {
-        height: auto;
+        height: 420px;
     }
 
     .linkedSide + .linkedSide {
+        height: 520px;
         border-top: 1px solid var(--line);
         border-left: 0;
-    }
-
-    .linkedSide iframe {
-        flex: none;
-        height: 400px;
-    }
-
-    .linkedSide .noteText {
-        padding-bottom: 56px;
     }
 
     .docsContents {

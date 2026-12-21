@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-// Six things a note's HTML page could be, as different from each other as possible. Each title
-// names the thing. The chart's bars and the route's distances are to scale.
+// Six ways to arrange a note's work, as different from each other as possible. Each title names
+// the thing, and the line under it says which work it suits. The chart's bars and the route's distances are to scale.
 
 interface PageExample {
     title: string;
@@ -12,7 +12,7 @@ interface PageExample {
 const examples: PageExample[] = [
     {
         title: "A place to weigh options",
-        body: "Move each one nearer or further away, until it feels right.",
+        body: "For a decision. Move each one nearer or further away until it feels right.",
         figure: (
             <div className="figureNear">
                 <span className="figurePlace">Far</span>
@@ -30,7 +30,7 @@ const examples: PageExample[] = [
     },
     {
         title: "A board",
-        body: "See everything at once, when there’s too much in your head.",
+        body: "For lots of small jobs. See what’s open and what’s done.",
         figure: (
             <div className="figureBoard">
                 <div>
@@ -47,7 +47,7 @@ const examples: PageExample[] = [
     },
     {
         title: "A journal",
-        body: "Say how the work feels each time you look, then read it back.",
+        body: "For slow work. Say how it’s going each time you look, then read it back.",
         figure: (
             <div className="figureLog">
                 <div className="figureEntry">
@@ -62,7 +62,7 @@ const examples: PageExample[] = [
     },
     {
         title: "A floor plan",
-        body: "Move the desk to the window and imagine sitting there.",
+        body: "For a place. Move the desk to the window and imagine sitting there.",
         figure: (
             <svg className="figureRoom" viewBox="0 0 260 208" preserveAspectRatio="xMidYMid meet">
                 <g className="roomRiver">
@@ -83,7 +83,7 @@ const examples: PageExample[] = [
     },
     {
         title: "A chart",
-        body: "See what each place would cost, and notice which one worries you.",
+        body: "For numbers. Compare what each one costs at a glance.",
         figure: (
             <div className="figureSizes">
                 <p><span>office</span><i style={{ width: "100%" }}>$140</i></p>
@@ -94,7 +94,7 @@ const examples: PageExample[] = [
     },
     {
         title: "A route",
-        body: "Picture the walk you’d make every morning.",
+        body: "For distances. See how far apart things are.",
         figure: (
             <div className="figureRoute">
                 <p style={{ left: "0%" }}><b>home</b><span className="figurePlace">0 min</span></p>

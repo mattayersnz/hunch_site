@@ -8,8 +8,8 @@ import { NoteText } from "./note-text";
 type Side = "note" | "page";
 
 const hints: Record<Side, string> = {
-    note: "The note, in plain Markdown. You can type in it.",
-    page: "The same note’s HTML page. Drag each one to where it feels, then look at the note.",
+    note: "Everything in one long note, in plain Markdown. You can type in it.",
+    page: "The same note’s HTML page. Open a group, bring up what matters, then look at the note.",
 };
 
 /** A working Hunch window. It opens on the note and turns to the page once, by itself. */

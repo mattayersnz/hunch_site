@@ -11,5 +11,5 @@ npm run check   # types
 npm run build
 ```
 
-The two demos are notes and their maps in `site/public/maps/`, `studio` and `week`. They are
+The two demos are notes and their maps in `site/public/maps/`, `garden` and `studio`. They are
 the files the page runs, and the docs link to `studio`.
