@@ -32,8 +32,9 @@ export default function Home() {
                     </p>
                     <p className="heroIntro">
                         Hunch is a notes app for Mac and iPhone that links an HTML page to a Markdown
-                        file, so you can arrange the work around the person at its centre. That’s you,
-                        and your felt sense is what guides it.
+                        file, so you can visualise the work in the way that makes sense for you. That
+                        puts you at the centre: you engage with the work better, and your intuition,
+                        your felt sense of what it needs, can guide you.
                     </p>
                     <a className="appStoreLink" href={appStoreUrl} aria-label="Download Hunch on the App Store">
                         <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />

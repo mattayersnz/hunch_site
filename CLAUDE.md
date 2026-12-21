@@ -20,10 +20,11 @@ tables or queries.
 
 **Intuition is the reason, not the headline.** Good decisions come from staying with what matters
 long enough to sense what it needs. An agent can arrange a page; what matters is the person's to
-say. The opening names the person at the centre of the work and their felt sense, which
-Matt asked for on 21 December 2026, and the fourth part explains it. The others don't repeat it. Versions that led with feeling
-and ones that led with the feature were both turned down on 21 December 2026: lead with the
-problem.
+say. The opening says that seeing the work in the way that makes sense for you puts you at the
+centre: you engage with it better, and your intuition can guide you. Matt asked for that on
+21 December 2026, and the fourth part explains it. The others don't repeat it. Versions that led
+with feeling and ones that led with the feature were both turned down the same day: lead with
+the problem.
 
 **Keep it short.** The page is five parts: the problem and answer beside a working Hunch window,
 the note as a small database, a page for each project and how to get one, taking your time with
