@@ -15,8 +15,8 @@ project. What matters is brought up and the rest is quiet, so there is time for 
 
 **Markdown is half of the answer.** Each line of the note is a small piece of information that
 any app, person, script or agent can read and change, and the HTML page works straight from it.
-That is what “a small database” means here. Always say so beside the word, so nobody expects
-tables or queries.
+That is what “a micro database” means here, Matt's own words for it. The opening says it and the
+second part explains it, so nobody expects tables or queries.
 
 **Intuition is the reason, not the headline.** Good decisions come from staying with what matters
 long enough to sense what it needs. An agent can arrange a page; what matters is the person's to
@@ -27,7 +27,7 @@ with feeling and ones that led with the feature were both turned down the same d
 the problem.
 
 **Keep it short.** The page is five parts: the problem and answer beside a working Hunch window,
-the note as a small database, a page for each project and how to get one, taking your time with
+the note as a micro database, a page for each project and how to get one, taking your time with
 what matters, and why Markdown keeps it open. Each idea is said once. Detail belongs in the docs.
 
 **Words on the left, the live thing on the right.** Headings are left-aligned, with a hairline

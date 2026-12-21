@@ -27,9 +27,10 @@ export default function Home() {
                     <h1 id="hero-title">When your work gets too much for a note, give it a page.</h1>
                     <p className="heroIntro">
                         You work in Markdown files so they connect with your team, AI agents and other
-                        apps. Hunch is a notes app that links an HTML page to a file, so you can
-                        visualise the work in the way that makes sense for you and engage with it
-                        better. Your intuition can then help you figure out what’s needed.
+                        apps. Hunch is a notes app that links an HTML page to a Markdown file. The file
+                        essentially becomes a micro database, so you can visualise the work in the way
+                        that makes sense for you and engage with it better. Your intuition can then
+                        help you figure out what’s needed.
                     </p>
                     <a className="appStoreLink" href={appStoreUrl} aria-label="Download Hunch on the App Store">
                         <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
@@ -39,7 +40,7 @@ export default function Home() {
             </section>
 
             <section className="section" aria-labelledby="linked-title">
-                <h2 id="linked-title">The note is a small database</h2>
+                <h2 id="linked-title">The note is a micro database</h2>
                 <p className="sectionText">
                     Each line of a Markdown file holds one piece of the work: a job, a name, a message.
                     The HTML page reads those lines, arranges them, and writes your changes back. So
