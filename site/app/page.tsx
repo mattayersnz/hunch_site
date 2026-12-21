@@ -28,9 +28,8 @@ export default function Home() {
                     <p className="heroIntro">
                         You work in Markdown files so they connect with your team, AI agents and other
                         apps. Hunch is a notes app that links an HTML page to a Markdown file. The file
-                        essentially becomes a micro database, so you can visualise the work in the way
-                        that makes sense for you and engage with it better. Your intuition can then
-                        help you figure out what’s needed.
+                        essentially becomes a micro database, so you can visualise the work with the
+                        HTML page in the way that makes sense for you.
                     </p>
                     <a className="appStoreLink" href={appStoreUrl} aria-label="Download Hunch on the App Store">
                         <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
