@@ -26,10 +26,14 @@ export default function Home() {
                     <p className="eyebrow">Hunch</p>
                     <h1 id="hero-title">When your work gets too much for a note, give it a page.</h1>
                     <p className="heroIntro">
-                        You’re working with more people, more AI agents and more moving parts, and it
-                        all ends up in one long file. Hunch is a notes app for Mac and iPhone that
-                        links an HTML page to that file, so you can arrange the work in a way you can
-                        work with.
+                        You work in Markdown files so they can connect to everything: your team, your
+                        AI agents and your other apps. Then so much arrives that it’s hard to sense
+                        what matters.
+                    </p>
+                    <p className="heroIntro">
+                        Hunch is a notes app for Mac and iPhone that links an HTML page to a Markdown
+                        file, so you can arrange the work around the person at its centre. That’s you,
+                        and your felt sense is what guides it.
                     </p>
                     <a className="appStoreLink" href={appStoreUrl} aria-label="Download Hunch on the App Store">
                         <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />

@@ -90,6 +90,10 @@ h3 {
     text-wrap: pretty;
 }
 
+.heroIntro + .heroIntro {
+    margin-top: 1em;
+}
+
 .appStoreLink {
     display: inline-flex;
     margin-top: 32px;
