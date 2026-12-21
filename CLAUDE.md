@@ -20,9 +20,9 @@ tables or queries.
 
 **Intuition is the reason, not the headline.** Good decisions come from staying with what matters
 long enough to sense what it needs. An agent can arrange a page; what matters is the person's to
-say. The opening says that seeing the work in the way that makes sense for you puts you at the
-centre: you engage with it better, and your intuition can guide you. Matt asked for that on
-21 December 2026, and the fourth part explains it. The others don't repeat it. Versions that led
+say. The opening is one short paragraph: seeing the work your way helps you engage with it, and
+your intuition can then help you figure out what's needed. Never say that intuition guides you,
+which Matt turned down on 21 December 2026. The fourth part explains the rest. Versions that led
 with feeling and ones that led with the feature were both turned down the same day: lead with
 the problem.
 

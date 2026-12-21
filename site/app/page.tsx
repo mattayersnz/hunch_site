@@ -23,18 +23,13 @@ export default function Home() {
         <main>
             <section className="hero" aria-labelledby="hero-title">
                 <div className="heroCopy">
-                    <p className="eyebrow">Hunch</p>
+                    <p className="eyebrow">Hunch for Mac and iPhone</p>
                     <h1 id="hero-title">When your work gets too much for a note, give it a page.</h1>
                     <p className="heroIntro">
-                        You work in Markdown files so they can connect to everything: your team, your
-                        AI agents and your other apps. Then so much arrives that it’s hard to sense
-                        what matters.
-                    </p>
-                    <p className="heroIntro">
-                        Hunch is a notes app for Mac and iPhone that links an HTML page to a Markdown
-                        file, so you can visualise the work in the way that makes sense for you. That
-                        puts you at the centre: you engage with the work better, and your intuition,
-                        your felt sense of what it needs, can guide you.
+                        You work in Markdown files so they connect with your team, AI agents and other
+                        apps. Hunch is a notes app that links an HTML page to a file, so you can
+                        visualise the work in the way that makes sense for you and engage with it
+                        better. Your intuition can then help you figure out what’s needed.
                     </p>
                     <a className="appStoreLink" href={appStoreUrl} aria-label="Download Hunch on the App Store">
                         <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
