@@ -20,11 +20,11 @@ second part explains it, so nobody expects tables or queries.
 
 **Intuition is the reason, not the headline.** Good decisions come from staying with what matters
 long enough to sense what it needs. An agent can arrange a page; what matters is the person's to
-say. The opening is one short paragraph in Matt's words, and it ends on seeing the work in the way
-that makes sense for you. He took intuition out of it on 22 December 2026, so that is the fourth
-part's to say. Never say that intuition guides you: it helps you figure out what's needed.
-Versions that led with feeling and ones that led with the feature were both turned down: lead
-with the problem.
+say. The opening is one short paragraph that gives each file one job: the Markdown file holds the
+work, the HTML page shows it in the way that makes sense for you, and Hunch links the two. Matt
+took intuition out of it on 22 December 2026, so that is the fourth part's to say. Never say that
+intuition guides you: it helps you figure out what's needed. Versions that led with feeling and
+ones that led with the feature were both turned down: lead with the problem.
 
 **Keep it short.** The page is five parts: the problem and answer beside a working Hunch window,
 the note as a micro database, a page for each project and how to get one, taking your time with
