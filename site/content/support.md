@@ -44,6 +44,8 @@ Open a saved note and ask your chat agent for one: type `/html`, then how you wa
 
 Use the switch beside the menu, or **⌘E** on Mac, to move between a note and its page. If you'd like to write the page yourself or use another agent, see [the docs](/docs).
 
+A trusted page can read and edit notes in every open collection, including ones you open later. Editing another note takes a click, tap or drop. Hunch trusts pages you request with `/html` on this device. It asks before letting a page from elsewhere access your notes. To withdraw permission, choose **Revoke HTML page access** in the note menu.
+
 ## Your privacy
 
 Hunch has no account, and your notes aren't sent to us. Read the [privacy policy](/privacy).

@@ -96,8 +96,8 @@ export default function Home() {
                             <dd>The garden’s note is {kilobytes} KB. Hunch is about 16 MB on a Mac, and its pages run inside it, with no browser, server or account.</dd>
                         </div>
                         <div>
-                            <dt>A page only sees its own note</dt>
-                            <dd>Hunch asks before a page can read or change the note, and asks again if the page’s HTML changes.</dd>
+                            <dt>You decide which pages to trust</dt>
+                            <dd>Trusted pages can read and edit notes in every open collection. Hunch trusts pages you request with /html on this device and asks before giving other pages access.</dd>
                         </div>
                         <div>
                             <dt>You choose the agent</dt>

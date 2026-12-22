@@ -17,7 +17,10 @@ test("the example is one offline file with valid script", () => {
 
 test("the example uses only calls the docs describe", () => {
     const documented = new Set([...markdown.matchAll(/^\| `(?:await )?hunch\.(\w+)\(/gm)].map((match) => match[1]));
-    assert.deepEqual([...documented].sort(), ["append", "lines", "onChange", "prepend", "read", "replace", "write"]);
+    assert.deepEqual([...documented].sort(), [
+        "append", "collections", "lines", "links", "notes", "onChange", "onNotesChange",
+        "prepend", "read", "replace", "search", "write",
+    ]);
     for (const [, call] of example.matchAll(/\bhunch\.(\w+)\(/g)) assert.ok(documented.has(call), call);
 });
 

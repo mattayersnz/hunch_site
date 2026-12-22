@@ -9,7 +9,7 @@ Your notes are files in a folder you choose. Hunch has no account, no advertisin
 - If you choose a model that isn't on your device, Hunch asks before an agent sends any notes to that company. You can change your mind in Settings.
 - We don't sell your information, track you, or use your notes to train AI.
 
-This policy covers the Hunch app for iPhone and Mac, and this website. Hunch is made by Matt Ayers. Effective 16 December 2026.
+This policy covers the Hunch app for iPhone and Mac, and this website. Hunch is made by Matt Ayers. Effective 22 December 2026.
 
 ## What stays on your device
 
@@ -50,7 +50,9 @@ Earlier versions show who receives your notes when you choose a model, but don't
 
 ## HTML pages
 
-An HTML page belongs to one note. It runs offline and can't send anything over the internet. It can read or change only its own note, and only after you allow it.
+HTML pages run offline. A trusted page can read and edit notes in all open collections, including collections you open later. Editing another note requires a click, tap or drop. Pages can’t access the network or browse your filesystem.
+
+Hunch trusts pages you create through `/html` on this device and keeps that trust when you use `/html update` on an already trusted page. For pages from elsewhere, including another device, Hunch asks before granting access. External changes to the HTML require fresh approval. Older approvals cover just the paired note until you allow wider access. Choose **Revoke HTML page access** in the note menu to withdraw trust.
 
 ## Deleting your information
 

@@ -46,7 +46,7 @@ If you can’t write files, give the person the whole HTML document and tell the
 
 ## What a page can’t do
 
-Hunch runs the page offline in a sandbox.
+Hunch runs the page offline in a sandbox. A trusted page can read and edit notes in all open collections, including collections opened later. Older approvals cover just the paired note until the person grants wider access.
 
 | Not available | Do this instead |
 | --- | --- |
@@ -54,7 +54,7 @@ Hunch runs the page offline in a sandbox.
 | `localStorage`, cookies, IndexedDB | Keep anything worth keeping in the note. |
 | `alert`, `confirm`, `prompt`, new windows | Show messages and questions in the page. |
 | Links to other pages, iframes, submitting a form to a URL | Stay on one page. `#anchors` work, and so does a form handled with `preventDefault()`. |
-| Other notes, files or folders | Work with the paired note only. |
+| Filesystem paths and arbitrary files | Use the note handles Hunch supplies. |
 
 ## Filling the window
 
@@ -103,7 +103,7 @@ Hunch adds `window.hunch` before your first script runs. It isn’t there in an 
 
 | Call | What it does |
 | --- | --- |
-| `await hunch.read()` | Returns the whole note as a string. The first call asks the person for permission. |
+| `await hunch.read()` | Returns the paired note as a string. Hunch asks for permission if needed. |
 | `await hunch.write(text, original)` | Replaces the whole note, only if it still matches `original` exactly. Returns the saved text. |
 | `await hunch.lines(text)` | Reads Markdown the way Hunch does and returns one row per line. Changes nothing. Call `read()` first. |
 | `await hunch.append(text)` | Adds text to the end of the note. Include your own line breaks. |
@@ -114,6 +114,36 @@ Hunch adds `window.hunch` before your first script runs. It isn’t there in an 
 `original` is optional in `write`. Without it, Hunch compares against the last text you read or saved. Pass it whenever time may have passed since you read the note.
 
 Wait for each call to finish before starting the next.
+
+### Working with multiple notes
+
+Available in Hunch 19.5.6 and later. Check for `hunch.notes` before using these methods.
+
+The original methods above still target the paired note. These calls use the
+open collections. No wikilinks are required.
+
+| Call | Result |
+| --- | --- |
+| `await hunch.collections()` | Open collections with `id` and `name`. |
+| `await hunch.notes()` | Indexed Markdown notes, including the paired note. |
+| `await hunch.search("Beacon")` | Notes matching a filename or line of Markdown. |
+| `await hunch.links()` | Existing notes linked directly from the paired note. |
+| `hunch.onNotesChange(refresh)` | Run `refresh` after index changes. Returns an unsubscribe function. |
+
+Pass `{collection: collection.id}` to notes or links, or as the second argument
+to search. Each note has an opaque `id` for this loaded page, `title` (filename
+without extension), `collection` (display name), `collectionId`, `primary`
+and `modified` (milliseconds since 1970). Distinguish duplicate names by ID.
+
+Use `await note.read()`, `await note.write(updated, original)`,
+`await note.append(text)` and `await note.replace(before, after)`. The last
+two read fresh text first. Subscribe with `const stop = note.onChange(render)`
+to receive the new text when that note changes. Call `stop()` when done.
+
+One click, tap or drop allows one immediate edit to another note. Start the
+save within one second or Hunch rejects it with `interactionRequired`.
+Never write on load, on a timer or in a refresh callback. Re-read on conflict
+and let the person decide. Closing a collection makes its notes unavailable.
 
 ### Rows from `hunch.lines`
 
@@ -136,6 +166,7 @@ Every call can reject. Catch it and tell the person in the page.
 | Message | Meaning | What to do |
 | --- | --- | --- |
 | `denied` | The person didn’t allow access. | Say the page needs permission. They can reopen the note to be asked again. |
+| `interactionRequired` | Editing another note needs a fresh action. | Offer a button that starts one save immediately. |
 | `conflict` | The note changed since you read it. | Read it again and redraw. Let the person repeat the change. Never save the old text over the new. |
 | `unavailable` | The note isn’t open, or is being saved. | Ask them to try again. |
 | `saveFailed` | The file couldn’t be written. | Say it wasn’t saved. Keep what they typed. |
@@ -293,7 +324,7 @@ For a page with dragging and keyboard control, see [studio.html](https://hunch.t
 Then tell the person:
 
 1. Open the note in Hunch and press the switch beside the menu, or ⌘E on Mac.
-2. Hunch asks whether this page may read and edit the note. Look at the page first if you don’t trust where it came from.
-3. Hunch remembers the answer for this note and this exact page. If the HTML changes, it asks again.
+2. Review unfamiliar HTML before allowing access. Trust lets the page read and edit notes in every open collection.
+3. Hunch trusts pages requested with `/html` on this device. An `/html update` keeps existing trust. External HTML changes require fresh approval. Choose **Revoke HTML page access** in the note menu to withdraw it.
 
 A full reference for the person’s own version of Hunch is in `.hunch/README.md`, in the same folder as their notes. If it disagrees with this page, follow that file.
