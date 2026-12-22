@@ -23,13 +23,12 @@ export default function Home() {
         <main>
             <section className="hero" aria-labelledby="hero-title">
                 <div className="heroCopy">
-                    <p className="eyebrow">Hunch for Mac and iPhone</p>
+                    <p className="eyebrow">Hunch</p>
                     <h1 id="hero-title">When your work gets too much for a note, give it a page.</h1>
                     <p className="heroIntro">
-                        A Markdown file holds your work, like a micro database that your team, AI
-                        agents and other apps can all read and add to. An HTML page shows that work in
-                        the way that makes sense for you. Hunch is a notes app that links the two, so
-                        when you change one, the other changes too.
+                        A Markdown file holds your work, like a micro database your team, AI agents
+                        and other apps can share. An HTML page shows it in the way that makes sense
+                        for you. Hunch is the notes app that links the two.
                     </p>
                     <a className="appStoreLink" href={appStoreUrl} aria-label="Download Hunch on the App Store">
                         <img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
