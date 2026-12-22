@@ -21,9 +21,16 @@ const kilobytes = (Buffer.byteLength(garden.markdown) / 1000).toFixed(1);
 export default function Home() {
     return (
         <main>
+            <header className="siteHeader">
+                <span className="siteName">Hunch</span>
+                <nav aria-label="Help with Hunch">
+                    <a href="/docs">Docs</a>
+                    <a href="/support">Support</a>
+                </nav>
+            </header>
+
             <section className="hero" aria-labelledby="hero-title">
                 <div className="heroCopy">
-                    <p className="eyebrow">Hunch</p>
                     <h1 id="hero-title">When your work gets too much for a note, give it a page.</h1>
                     <p className="heroIntro">
                         A Markdown file holds your work, like a micro database your team, AI agents
